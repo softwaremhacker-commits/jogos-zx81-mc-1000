@@ -8,7 +8,7 @@ tabuleiro, peças desenhadas e sons foram criados para o
 hardware do MC-1000 a partir das regras publicamente descritas
 do xadrez e do jogo.
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Sequência 04 do conjunto ZX 81 - MC 1000. Não publicado no GitHub.
 

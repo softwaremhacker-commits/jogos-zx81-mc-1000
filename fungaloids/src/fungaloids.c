@@ -12,8 +12,7 @@
  * Nenhuma ROM foi baixada e nenhum codigo, grafico ou som
  * original foi copiado; desenhos, valores e sons sao
  * originais, feitos para o hardware do MC-1000.
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Conjunto ZX 81 - MC 1000, sequencia 03. Motor reaproveitado
  * dos portes anteriores do conjunto (Galaxians/QS Scramble
@@ -623,7 +622,7 @@ static void sfx_tick(int dt)
 
 
 
-/* ---------------- estado exposto (smoke le pelo .map) -------- */
+/* ---------------- estado exposto (smoke le pelo.map) -------- */
 int game_state;                 /* 0 titulo 1 jogando 2 fim */
 int player_x;
 int player_y;
@@ -1378,7 +1377,7 @@ static void draw_title(void)
     draw_text_c(124, "DESVIE DOS ESPOROS", COL_RED, 1);
     draw_text_c(133, "NAO BOMBARDEIE INSTALACOES", COL_RED, 1);
     draw_text_c(146, "MARCELO COELHO SILVA", COL_YELLOW, 1);
-    draw_text_c(154, "OAB-ES 28266", COL_YELLOW, 1);
+    draw_text_c(154, "", COL_YELLOW, 1);
     if (hi_score > 0) {
         draw_text(30, 163, "RECORDE", COL_GREEN, 1);
         draw_num(62, 163, hi_score, 6, COL_YELLOW);

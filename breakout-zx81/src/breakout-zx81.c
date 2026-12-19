@@ -15,8 +15,7 @@
  * originais, feitos para o hardware do MC-1000.
  * Adaptacoes declaradas no README (escolha de 1/3/5
  * paredes e de velocidade, bonus de parede limpa).
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 15 do conjunto ZX 81 - MC 1000. Nota de
  * catalogo: nao houve The Hobbit para ZX81 (o jogo da

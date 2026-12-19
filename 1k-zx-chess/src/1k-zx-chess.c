@@ -8,8 +8,7 @@
  * desenho ou som do original foi copiado: motor, tabuleiro,
  * pecas desenhadas e sons sao originais, feitos para o hardware
  * do MC-1000. Sequencia 04 do conjunto "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Regras completas: movimentos e capturas de todas as pecas,
  * xeque, xeque-mate, afogamento (stalemate), roque pequeno e
@@ -4023,8 +4022,8 @@ static void draw_title(void)
     draw_text_c(112, "CURSOR O P Q A + M", C_TEXT2, 1);
     draw_text_c(120, "T DIGITA E2E4  U DESFAZ", C_TEXT2, 1);
     draw_text_c(128, "F VIRA  H DICA  N TITULO", C_TEXT2, 1);
-    draw_text_c(144, "PREPARADO PELO DR MARCELO", C_TEXT2, 1);
-    draw_text_c(152, "COELHO SILVA OAB-ES 28266", C_TEXT2, 1);
+    draw_text_c(144, "PREPARADO POR MARCELO", C_TEXT2, 1);
+    draw_text_c(152, "COELHO SILVA", C_TEXT2, 1);
     draw_text_c(178, "ORIGINAL ZX81 DAVID HORNE", C_TEXT2, 1);
 }
 
@@ -4164,7 +4163,7 @@ static void draw_title(void)
     sg_text_el(4, 38, player_side > 0 ? "W VOCE BRANCAS" :
                                         "B VOCE PRETAS",
                C_GREEN, 1);
-    sg_mini_text(1, 44, "DR MARCELO COELHO SILVA", C_GREEN);
+    sg_mini_text(1, 44, "MARCELO COELHO SILVA", C_GREEN);
 }
 #endif
 

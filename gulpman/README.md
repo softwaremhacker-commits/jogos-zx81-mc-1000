@@ -10,7 +10,7 @@ desenho, som ou labirinto do original foi copiado: os 15
 labirintos, os desenhos e os sons foram criados para o
 hardware do MC-1000.
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Sequência 08 do conjunto ZX 81 - MC 1000. Não publicado no GitHub.
 

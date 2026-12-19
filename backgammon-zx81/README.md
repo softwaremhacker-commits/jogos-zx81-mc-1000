@@ -8,7 +8,7 @@ código, texto, gráfico ou som original foi copiado; textos
 em português, desenhos, avaliação da CPU e sons são
 originais.
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Conjunto **ZX 81 - MC 1000**, sequência 11. Não publicado —
 entrega local, aguardando a sincronização do conjunto.

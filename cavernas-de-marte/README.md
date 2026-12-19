@@ -8,7 +8,7 @@ de 12 salas, os textos em português, o parser, os desenhos em
 blocos e os sons foram criados para o hardware do MC-1000 a
 partir da descrição pública do jogo.
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Sequência 05 do conjunto ZX81 → MC-1000. Não publicado no GitHub.
 

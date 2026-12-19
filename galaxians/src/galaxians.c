@@ -12,8 +12,7 @@
  * original foi copiado; desenhos e sons sao originais, feitos
  * para o hardware do MC-1000 a partir de descricoes publicas
  * das regras.
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Motor reaproveitado dos portes anteriores do conjunto
  * (Freeway/Demon Attack MC-1000, provados no MAME4droid):
@@ -669,7 +668,7 @@ static void sfx_tick(int dt)
 }
 
 
-/* ---------------- estado exposto (smoke le pelo .map) -------- */
+/* ---------------- estado exposto (smoke le pelo.map) -------- */
 int game_state;                 /* 0 titulo 1 jogando 2 fim */
 int player_x;
 unsigned int score;
@@ -1551,7 +1550,7 @@ static void draw_title(void)
     draw_text_c(84, "O P MOVE  M ATIRA", COL_GREEN, 1);
     draw_text_c(94, "UM TIRO POR VEZ", COL_GREEN, 1);
     draw_text_c(116, "MARCELO COELHO SILVA", COL_YELLOW, 1);
-    draw_text_c(124, "OAB-ES 28266", COL_YELLOW, 1);
+    draw_text_c(124, "", COL_YELLOW, 1);
     if (hi_score > 0) {
         draw_text(30, 136, "RECORDE", COL_GREEN, 1);
         draw_num(62, 136, hi_score, 6, COL_YELLOW);

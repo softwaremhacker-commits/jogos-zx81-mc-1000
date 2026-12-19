@@ -16,8 +16,7 @@
  * desenho ou som do original foi copiado. Sequencia 09 do
  * conjunto "ZX 81 - MC 1000" (substitui o Orbiter, que e do
  * ZX Spectrum 16K e virou extra fora do placar ZX81).
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Motor no padrao provado das sequencias 01-08: modo de jogo do
  * MC-1000 (fita -subtype=gaming/TLOAD, pagina 0x0100-0x01FF
@@ -863,7 +862,7 @@ static void sfx_tick(int dt)
     }
 }
 
-/* ---------------- estado exposto (smoke test le pelo .map) -- */
+/* ---------------- estado exposto (smoke test le pelo.map) -- */
 #define NCOL   10
 #define CAP    6                /* mariposas por coluna/caixa */
 #define NDIV   12
@@ -1770,7 +1769,7 @@ static void draw_title(void)
     rect_fast(6, 94, 116, 36, C_HUD);
     draw_text_c(98, "ALIEN DROPOUT", C_RED, 2);
     draw_text_c(96, "ALIEN DROPOUT", C_NUM, 2);
-    draw_text_c(114, "DR MARCELO COELHO SILVA", C_TXT, 1);
+    draw_text_c(114, "MARCELO COELHO SILVA", C_TXT, 1);
     rect_fast(0, 138, 128, 36, C_AIR);
     draw_text_c(140, "O ESQUERDA P DIREITA", C_TXT, 1);
     draw_text_c(149, "M OU ESPACO: LASER", C_TXT, 1);

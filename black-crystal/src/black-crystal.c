@@ -10,8 +10,7 @@
  * os 4 mapas, os textos em portugues, os monstros, os desenhos
  * em blocos e os sons foram criados para esta versao.
  * Sequencia 05 do conjunto "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Motor no padrao provado das sequencias 01-04: modo de jogo do
  * MC-1000 (fita principal -subtype=gaming/TLOAD, pagina de
@@ -1169,8 +1168,8 @@ static void draw_title(void)
         draw_num(66, 138, hi_score, 4, C_TXT);
     }
     txt_line_c(19, "M TECLADO - FOGO JOYSTICK", C_HI);
-    txt_line_c(21, "DR MARCELO COELHO SILVA", C_TXT);
-    txt_line_c(22, "ADVOGADO OAB-ES 28266", C_TXT);
+    txt_line_c(21, "MARCELO COELHO SILVA", C_TXT);
+    txt_line_c(22, "", C_TXT);
 }
 
 static void title_screen(void)

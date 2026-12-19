@@ -10,8 +10,7 @@
  * nenhum codigo, grafico ou som original foi copiado;
  * desenhos, regras de pontuacao e sons sao originais,
  * feitos para o hardware do MC-1000.
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Motor no padrao da sequencia 01 do conjunto ZX 81 - MC 1000
  * (Galaxians/3D Monster Maze): modo de jogo do MC-1000
@@ -597,7 +596,7 @@ static void sfx_tick(int dt)
 }
 
 
-/* ---------------- estado exposto (smoke le pelo .map) -------- */
+/* ---------------- estado exposto (smoke le pelo.map) -------- */
 
 #if VIDEO_RG6
 #define GROUND_COL COL_BLUE     /* chao preto na fiel */
@@ -624,7 +623,7 @@ int ufos_spawned;
 int spawn_left;                 /* OVNIs ainda por surgir na onda */
 int spawn_timer;
 int ufo_x[MAX_UFO], ufo_y[MAX_UFO];   /* centro na tela */
-int ufo_z[MAX_UFO];             /* ZMAX longe .. 0 chegou */
+int ufo_z[MAX_UFO];             /* ZMAX longe.. 0 chegou */
 int ufo_target[MAX_UFO];        /* 0..3 cidade, 4 base */
 unsigned char ufo_state[MAX_UFO];     /* 0 fora 1 aproxima 2 explode */
 int city_hp[NCITY];
@@ -1221,7 +1220,7 @@ static void draw_title(void)
     draw_text_c(100, "PROTEJA AS CIDADES", COL_GREEN, 1);
     rect_fast(0, 120, 128, 22, COL_BLUE);
     draw_text_c(124, "MARCELO COELHO SILVA", COL_YELLOW, 1);
-    draw_text_c(132, "OAB-ES 28266", COL_YELLOW, 1);
+    draw_text_c(132, "", COL_YELLOW, 1);
     if (hi_score > 0) {
         draw_text(30, 142, "RECORDE", COL_GREEN, 1);
         draw_num(62, 142, hi_score, 6, COL_YELLOW);

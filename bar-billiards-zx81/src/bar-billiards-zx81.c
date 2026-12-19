@@ -17,8 +17,7 @@
  * nenhum codigo, desenho ou som do original foi copiado.
  * Adaptacoes declaradas no README (partida por numero de
  * tacadas em vez do relogio da mesa, 1 ou 2 jogadores).
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 16 do conjunto ZX 81 - MC 1000. Nota de
  * catalogo: nao se confirmou um Pool para ZX81 (os Pool

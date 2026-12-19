@@ -13,8 +13,7 @@
  * originais, feitos para o hardware do MC-1000 a partir de
  * descricoes publicas das regras. Sequencia 03 do conjunto
  * "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Motor no padrao provado das sequencias 01/02 (Galaxians/
  * Centipede MC-1000):
@@ -860,10 +859,10 @@ static void sfx_tick(int dt)
     }
 }
 
-/* ---------------- estado exposto (smoke le pelo .map) -------- */
+/* ---------------- estado exposto (smoke le pelo.map) -------- */
 int game_state;                 /* 0 titulo 1 jogando 2 fim */
 int frog_x;                     /* ponto fixo 1/16 px */
-int frog_row;                   /* 0 casas .. 12 partida */
+int frog_row;                   /* 0 casas.. 12 partida */
 unsigned int score;
 int lives;
 int fase;

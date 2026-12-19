@@ -12,8 +12,7 @@
  * avaliado com nota. Nenhuma ROM foi baixada e nenhum
  * codigo, grafico ou som original foi copiado; fisica,
  * desenhos e sons sao originais.
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Motor reaproveitado dos portes anteriores do conjunto
  * ZX 81 - MC 1000: modo de jogo do MC-1000 (fita principal
@@ -1051,7 +1050,7 @@ static void sfx_tick(int dt)
 
 
 
-/* ---------------- estado exposto (smoke le pelo .map) -------- */
+/* ---------------- estado exposto (smoke le pelo.map) -------- */
 int game_state;                 /* 0 titulo 1 voo 2 fim */
 int flight_phase;               /* 0 solo 1 ar 2 pousado 3 acidente */
 int mission;                    /* 0 decolar 1 subir 2 vento 3 final 4 fim */
@@ -1621,7 +1620,7 @@ static void draw_title(void)
     draw_text_c(49, "1 POT SOBE Y DESCE", COL_TXT, 1);
     draw_text_c(57, "B FREIO  M POT SOBE", COL_TXT, 1);
     draw_text_c(65, "MARCELO COELHO SILVA", COL_YELLOW, 1);
-    draw_text_c(73, "OAB-ES 28266", COL_YELLOW, 1);
+    draw_text_c(73, "", COL_YELLOW, 1);
 }
 
 static void title_screen(void)

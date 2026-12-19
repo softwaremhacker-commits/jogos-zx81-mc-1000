@@ -11,8 +11,7 @@
  * inventados. Nenhuma ROM foi baixada e nenhum codigo, desenho
  * ou som do original foi copiado. Sequencia 04 do conjunto
  * "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Motor no padrao provado das sequencias 01-03:
  *  - Modo de jogo do MC-1000: fita principal -subtype=gaming
@@ -738,7 +737,7 @@ static int wait_action(void){
         if((frame_no&3)==0)rnd(2);
     }
 }
-/* ---- estado exposto (smoke le pelo .map) ---- */
+/* ---- estado exposto (smoke le pelo.map) ---- */
 #define NTEAM 8
 #define MAXSQ 18
 #define NMKT 6
@@ -1047,7 +1046,7 @@ static void draw_title(void){
     txtc(123,"ESCALE TREINE COMPRE VENDA");
     if(hi_score>0){at(34,134);txt("RECORDE ");num((int)hi_score);}
     txtc(162,"Q/A MENU M CONFIRMA B VOLTA");
-    txtc(182,"DR MARCELO COELHO SILVA");
+    txtc(182,"MARCELO COELHO SILVA");
 }
 static void title_screen(void){
     int act,blink=-1;

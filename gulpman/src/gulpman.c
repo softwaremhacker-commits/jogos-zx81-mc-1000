@@ -19,8 +19,7 @@
  * copiado: os 15 labirintos, os desenhos e os sons sao originais,
  * feitos para o MC-1000.
  * Sequencia 08 do conjunto "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Parametros desta conversao (a descricao publica nao da os
  * numeros): laser comeca com 24 cargas e ganha +8 ao limpar o
@@ -1057,7 +1056,7 @@ static const char *const mazes[15] = {
     "##############" "#..#.#...###.#" "#..#.........#" "##.#.........#" "#...##..##.#.#" "##.##..#...#.#" "#............#" "#..#......##.#" "#.#.........##" "#......#.....#" "#.#.....#....#" "##############",
 };
 
-/* ---------------- estado exposto (smoke test le pelo .map) -- */
+/* ---------------- estado exposto (smoke test le pelo.map) -- */
 int player_cx, player_cy;       /* homenzinho, celula do labirinto */
 int player_dir;                 /* 0 dir, 1 esq, 2 baixo, 3 cima */
 int level_no;                   /* labirinto atual, 1-15 */
@@ -1774,7 +1773,7 @@ static void draw_title(void)
     draw_text_c(146, "O P Q A MOVEM M LASER", C_TEXT, 1);
     draw_text_c(156, "LASER MANDA PRO CANTO", C_TEXT, 1);
     draw_text_c(166, "O P LABIRINTO Q A TEMPO", C_TEXT, 1);
-    draw_text_c(178, "DR MARCELO COELHO SILVA", C_ACCENT, 1);
+    draw_text_c(178, "MARCELO COELHO SILVA", C_ACCENT, 1);
 #endif
 }
 

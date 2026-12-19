@@ -22,8 +22,7 @@ caixas em preto sobre branco, como no ZX81); no
 circuito há um farol para contornar antes do pouso;
 pontos, patente e níveis são desta conversão.
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado
-OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Sequência 14 do conjunto ZX 81 - MC 1000. Não publicado
 no GitHub.

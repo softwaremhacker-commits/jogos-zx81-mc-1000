@@ -10,8 +10,7 @@ não se deve bombardear as instalações no solo; e é preciso
 reabastecer combustível e bombas destruindo os fungos.
 Nenhuma ROM foi baixada e nenhum código, gráfico ou som
 original foi copiado; desenhos, valores e sons são
-originais. **Preparado pelo Dr. Marcelo Coelho Silva,
-advogado OAB-ES 28266.**
+originais. **Preparado por Marcelo Coelho Silva.**
 
 Conjunto **ZX 81 - MC 1000**, sequência 03. Motor
 reaproveitado dos portes anteriores (Galaxians/QS Scramble

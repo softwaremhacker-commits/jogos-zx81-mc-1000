@@ -16,8 +16,7 @@
  * provoca desmoronamento. Nenhuma ROM foi baixada e nenhum
  * codigo, desenho ou som do original foi copiado.
  * Sequencia 10 do conjunto "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Regras desta conversao: grade 16x13 (superficie, 11 fileiras
  * de mina, rocha no fundo e nas laterais), galerias pre-cavadas
@@ -996,7 +995,7 @@ static void sfx_tick(int dt)
 
 
 
-/* ---------------- estado exposto (smoke test le pelo .map) -- */
+/* ---------------- estado exposto (smoke test le pelo.map) -- */
 #define COLS 16
 #define ROWS 13                 /* 0 superficie, 1-11 mina, 12 rocha */
 #define CELL_W 8
@@ -2072,7 +2071,7 @@ static void draw_title(void)
     draw_text_c(147, "Q A O P MOVE M ESCORA", C_GREEN, 1);
     draw_text_c(156, "FUJA DOS RATOS", C_GREEN, 1);
     rect_fast(0, 172, 128, 20, COL_SKY);
-    draw_text_c(179, "DR MARCELO COELHO SILVA", C_YELLOW, 1);
+    draw_text_c(179, "MARCELO COELHO SILVA", C_YELLOW, 1);
 #endif
 }
 

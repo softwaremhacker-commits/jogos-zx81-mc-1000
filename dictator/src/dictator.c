@@ -16,8 +16,7 @@
  * os desenhos e os sons sao originais, escritos para esta versao;
  * nenhuma ROM foi baixada e nenhum codigo, texto ou arte do
  * original foi copiado. Sequencia 04 do conjunto "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Motor no padrao provado das sequencias 01-03:
  *  - Modo de jogo do MC-1000: fita principal -subtype=gaming
@@ -875,8 +874,8 @@ static void draw_title(void)
         draw_num(66, 132, hi_score, 4, C_TXT);
     }
     txt_line_c(18, "M TECLADO - FOGO JOYSTICK", C_HI);
-    txt_line_c(20, "DR MARCELO COELHO SILVA", C_TXT);
-    txt_line_c(21, "ADVOGADO OAB-ES 28266", C_TXT);
+    txt_line_c(20, "MARCELO COELHO SILVA", C_TXT);
+    txt_line_c(21, "", C_TXT);
 }
 
 static void title_screen(void)

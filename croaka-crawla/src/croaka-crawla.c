@@ -15,8 +15,7 @@
  * foi copiado: sapo, veiculos, troncos, tartarugas, crocodilos
  * e sons sao originais, feitos para o MC-1000.
  * Sequencia 09 do conjunto "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Regras desta conversao: 5 faixas de estrada (carros e caminhoes
  * em sentidos alternados), faixa de grama no meio, 5 faixas de
@@ -1022,7 +1021,7 @@ static void sfx_tick(int dt)
 
 
 
-/* ---------------- estado exposto (smoke test le pelo .map) -- */
+/* ---------------- estado exposto (smoke test le pelo.map) -- */
 #define NLANE 13
 #define LANE_H 13
 #define FROG_W 10
@@ -2351,7 +2350,7 @@ static void draw_title(void)
     draw_speed();
     draw_text_c(147, "Q A O P PULA", C_GREEN, 1);
     draw_text_c(156, "1 MAIS RAPIDA", C_GREEN, 1);
-    draw_text_c(184, "DR MARCELO COELHO SILVA", C_YELLOW, 1);
+    draw_text_c(184, "MARCELO COELHO SILVA", C_YELLOW, 1);
 #endif
 }
 

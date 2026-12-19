@@ -7,7 +7,7 @@ jogo: nenhuma ROM foi baixada e nenhum código, desenho ou som
 do original foi copiado. Mariposas, canhão e sons foram criados
 para o hardware do MC-1000.
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Sequência 09 do conjunto ZX 81 - MC 1000, no lugar do Orbiter
 — que é do ZX Spectrum 16K, não do ZX81, e foi movido para

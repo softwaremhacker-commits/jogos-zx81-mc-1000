@@ -12,8 +12,7 @@
  * criados para esta versao; nenhuma ROM foi baixada e nenhum
  * codigo, texto, desenho ou som do original foi copiado.
  * Sequencia 05 do conjunto "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Motor no padrao provado das sequencias 01-04: modo de jogo do
  * MC-1000 (fita principal -subtype=gaming/TLOAD, pagina de
@@ -407,7 +406,7 @@ static const signed char item_home[NITEMS] = {
     1, 3, 2, 4, 6, 7, 9, 10, 11, 8
 };
 
-/* estado exposto (smoke test le pelos simbolos do .map) */
+/* estado exposto (smoke test le pelos simbolos do.map) */
 uchar game_state;          /* 0 titulo 1 jogando 2 vitoria 3 morte */
 uchar room;
 int oxygen;
@@ -1085,7 +1084,7 @@ static void title_screen(void)
         "ANTES DO OXIGENIO ACABAR",
         "AJUDA = VERBOS",
         "ENTER COMECA",
-        "DR MARCELO COELHO SILVA", "ADVOGADO OAB-ES 28266"
+        "MARCELO COELHO SILVA", ""
     };
     static const uchar at[] = { 10, 11, 13, 14, 16, 19, 21, 22 };
     uchar i;
@@ -1140,8 +1139,8 @@ static void end_screen(void)
         }
     }
     txt_c(19, "ENTER: NOVA EXPEDICAO", C_HI);
-    txt_c(21, "DR MARCELO COELHO SILVA", C_TXT);
-    txt_c(22, "ADVOGADO OAB-ES 28266", C_TXT);
+    txt_c(21, "MARCELO COELHO SILVA", C_TXT);
+    txt_c(22, "", C_TXT);
     beep_seq(game_state == 2 ? seq_fanfare : seq_doom, 8);
     wait_enter();
 }

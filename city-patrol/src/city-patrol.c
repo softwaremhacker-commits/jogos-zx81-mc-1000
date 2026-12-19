@@ -13,8 +13,7 @@
  * foi baixada e nenhum codigo, desenho ou som do original foi
  * copiado: cidade, naves e sons sao originais, feitos para o
  * hardware do MC-1000. Sequencia 07 do conjunto "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Regras desta conversao: a cidade tem 4 setores lado a lado
  * (patrulha atravessando a borda da tela, com aceleracao: toque
@@ -870,7 +869,7 @@ static void sfx_tick(int dt)
     }
 }
 
-/* ---------------- estado exposto (smoke test le pelo .map) -- */
+/* ---------------- estado exposto (smoke test le pelo.map) -- */
 #define NLAYER 4
 #define NSECT  4
 #define BLD_SECT 8
@@ -891,11 +890,11 @@ int aliens_active, aliens_spawned, wave_quota;
 int alien_active[NALIEN];
 int alien_x[NALIEN];            /* x no mundo, 0..511 */
 int alien_y[NALIEN];
-int alien_depth[NALIEN];        /* rua 0 (fundo) .. 3 (frente) */
+int alien_depth[NALIEN];        /* rua 0 (fundo).. 3 (frente) */
 int bolt_active[NBOLT];
 int bolt_x[NBOLT], bolt_y[NBOLT];
 int shots_fired, shots_hit, bolts_blocked;
-int rank_no;                    /* 0 cadete .. 4 supremo */
+int rank_no;                    /* 0 cadete.. 4 supremo */
 int game_state;                 /* 0 titulo 1 jogando 2 fim */
 int city_fallen;
 unsigned char city_h[NLAYER * BLD_LAYER];
@@ -1867,7 +1866,7 @@ static void draw_title(void)
     rect_fast(0, 160, 128, 32, C_SKY);
     draw_text_c(160, "O P LADOS Q SOBE A DESCE", C_GREEN, 1);
     draw_text_c(169, "M LASER - O P NO TITULO: NIVEL", C_GREEN, 1);
-    draw_text_c(180, "DR MARCELO COELHO SILVA", C_YELLOW, 1);
+    draw_text_c(180, "MARCELO COELHO SILVA", C_YELLOW, 1);
 #endif
 }
 

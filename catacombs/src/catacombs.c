@@ -18,8 +18,7 @@
  * infinitos, sair vivo de cada um e o objetivo. Nenhuma ROM foi
  * baixada e nenhum codigo, desenho ou som do original foi
  * copiado. Sequencia 03 do conjunto "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Motor no padrao provado das sequencias 01/02 (Mazogs/Centipede):
  *  - Modo de jogo do MC-1000: fita principal -subtype=gaming
@@ -1106,7 +1105,7 @@ static void sfx_tick(int dt)
     }
 }
 
-/* ---------------- estado exposto (smoke le pelo .map) ------- */
+/* ---------------- estado exposto (smoke le pelo.map) ------- */
 int player_x, player_y;         /* celula do jogador */
 int level_no;
 unsigned int score;             /* = ouro acumulado */
@@ -1810,7 +1809,7 @@ static void draw_title(void)
     rect_fast(0, 158, 128, 34, C_BG);
     draw_text_c(160, "O P Q A MOVE DIAGONAL", C_GREEN, 1);
     draw_text_c(169, "M+DIRECAO ESCAVA PAREDE", C_GREEN, 1);
-    draw_text_c(182, "DR MARCELO COELHO SILVA", C_YELLOW, 1);
+    draw_text_c(182, "MARCELO COELHO SILVA", C_YELLOW, 1);
 }
 
 static void title_screen(void)

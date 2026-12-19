@@ -5,8 +5,7 @@ ZX81, 1982) para o **CCE MC-1000**, recriada do zero em C
 (z88dk, alvo `+mc1000`) a partir de descrições públicas do
 simulador. Nenhuma ROM foi baixada e nenhum código, gráfico
 ou som original foi copiado; física, desenhos e sons são
-originais. **Preparado pelo Dr. Marcelo Coelho Silva,
-advogado OAB-ES 28266.**
+originais. **Preparado por Marcelo Coelho Silva.**
 
 Conjunto **ZX 81 - MC 1000**, sequência 04. Motor
 reaproveitado dos portes anteriores: modo de jogo do MC-1000

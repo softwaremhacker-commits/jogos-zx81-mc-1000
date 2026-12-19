@@ -17,8 +17,7 @@
  * leve). Titulo substituto da sequencia 12: "Zucchini"
  * nao se confirmou como jogo de ZX81 nas descricoes
  * publicas consultadas.
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 12 do conjunto ZX 81 - MC 1000. Motor no padrao
  * das sequencias 01-11: modo de jogo do MC-1000

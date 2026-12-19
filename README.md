@@ -4,11 +4,23 @@ Jogos do Sinclair ZX81 convertidos para o CCE MC-1000, em sequências de 4.
 Implementações originais recriando as regras dos clássicos a partir de
 descrições públicas, no modo de jogo do MC-1000.
 
-Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.
+Preparado por Marcelo Coelho Silva.
 
 ## Placar
-Sequências 01 a 17 convertidas e testadas: 68 jogos.
-Sequência 18 em conversão para a sincronização do final da tarde.
+Sequências 01 a 19 convertidas e testadas: 76 jogos.
+Sequência 20 em conversão para a sincronização do final da tarde.
+
+## Sequência 19
+- **Slippery Sid** — CG6, fiel RG6 e blocos SG6. Cabe em 16 KB.
+- **Hangman** — CG6, fiel RG6 e blocos SG6. Cabe em 16 KB.
+- **Lunar Lander** — CG6, fiel RG6 e blocos SG6. Cabe em 16 KB.
+- **Pontoon** — CG6, fiel RG6 e blocos SG6. Cabe em 16 KB.
+
+## Sequência 18
+- **Volcanic Dungeon** — CG6, fiel RG6 e blocos SG6. Cabe em 16 KB.
+- **Wumpus Adventure** — CG6, fiel RG6 e blocos SG6. Cabe em 16 KB.
+- **Androids** — CG6, fiel RG6 e blocos SG6. Cabe em 16 KB.
+- **Chess (Psion)** — CG6, fiel RG6 e blocos SG6. Cabe em 16 KB.
 
 ## Sequência 17
 - **Darts** — CG6, fiel RG6 e blocos SG6. Cabe em 16 KB.

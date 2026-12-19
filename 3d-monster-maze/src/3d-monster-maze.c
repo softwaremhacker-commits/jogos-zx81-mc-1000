@@ -14,8 +14,7 @@
  * copiado: labirinto, perspectiva, rex e sons sao originais,
  * feitos para o hardware do MC-1000. Sequencia 01 do conjunto
  * "Jogos ZX81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Motor reaproveitado dos portes provados (Freeway/H.E.R.O./
  * Missile Command/Canyon Climber MC-1000):
@@ -1377,7 +1376,7 @@ static void sfx_tick(int dt)
 
 /* ---------------- estado do jogo ----------------
  * Variaveis sem static de proposito: o smoke test le os
- * enderecos pelo .map do build. */
+ * enderecos pelo.map do build. */
 unsigned char maze_walls[NCELL / 4]; /* 2 bits/celula: E,S */
 int player_x, player_y, player_dir;     /* dir 0=N 1=E 2=S 3=W */
 int rex_x, rex_y;

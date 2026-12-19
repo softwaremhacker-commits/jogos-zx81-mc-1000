@@ -8,7 +8,7 @@ desenho ou som do original foi copiado: perspectiva, OVNIs,
 cidades, mira e sons são originais, feitos para o hardware do
 MC-1000.
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Sequência 02 do conjunto **ZX 81 - MC 1000** (repositório
 principal único `zx-81-mc-1000`), pedido de 2026-12-18.

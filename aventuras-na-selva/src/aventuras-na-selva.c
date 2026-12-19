@@ -12,8 +12,7 @@
  * versao; nenhuma ROM foi baixada e nenhum codigo, texto ou arte
  * do original foi copiado. Sequencia 05 do conjunto
  * "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Motor no padrao provado das sequencias 01-04:
  *  - Modo de jogo do MC-1000: fita principal -subtype=gaming
@@ -1015,7 +1014,7 @@ static void title_screen(void)
         draw_text(40, 22 * 8 + 1, "RECORDE", C_TXT);
         draw_num(72, 22 * 8 + 1, hi_score, 4, C_TXT);
     }
-    txt_line_c(23, "DR. MARCELO COELHO SILVA", C_TXT);
+    txt_line_c(23, "MARCELO COELHO SILVA", C_TXT);
     for (;;) {
         int k = wait_key();
         if (k == '\r' || k == 'M' || k == ' ' || k == '9')
@@ -1068,7 +1067,7 @@ static void end_screen(void)
     draw_num(72, 14 * 8 + 1, moves, 3, C_TXT);
     draw_text(28, 15 * 8 + 1, "RECORDE", C_TXT);
     draw_num(60, 15 * 8 + 1, hi_score, 4, C_TXT);
-    draw_split(18, "PREPARADO PELO DR. MARCELO|COELHO SILVA, ADVOGADO|OAB-ES 28266",
+    draw_split(18, "PREPARADO POR MARCELO|COELHO SILVA|",
                3, C_TXT);
     txt_line_c(22, "ENTER: DE NOVO", C_HI);
     if (ending_code == 3)

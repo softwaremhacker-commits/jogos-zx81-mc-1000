@@ -20,8 +20,7 @@
  * caixas em preto sobre branco, como no ZX81); no
  * circuito ha um farol para contornar antes do pouso;
  * pontos e patente sao desta conversao.
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  * Sequencia 14 do conjunto ZX 81 - MC 1000. Motor no padrao
  * das sequencias 01-13: modo de jogo (gaming/TLOAD, pagina
  * reinicializada, placar espelhado, IRQ da ROM nao

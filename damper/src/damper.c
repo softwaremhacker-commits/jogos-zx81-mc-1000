@@ -12,8 +12,7 @@
  * codigo, desenho ou som do original foi copiado: a grade, os
  * desenhos e os sons sao originais, feitos para o MC-1000.
  * Sequencia 07 do conjunto "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Regras desta conversao: grade de 14x12 quadrados de energia.
  * Quadrado PONTILHADO = energizado; ao passar por ele o droide o
@@ -889,7 +888,7 @@ static void sfx_tick(int dt)
     }
 }
 
-/* ---------------- estado exposto (smoke test le pelo .map) -- */
+/* ---------------- estado exposto (smoke test le pelo.map) -- */
 int player_cx, player_cy;       /* droide, celula da grade */
 int player_dir;                 /* 0 dir, 1 esq, 2 baixo, 3 cima */
 int level_no;                   /* fase, comeca em 1 */
@@ -1557,7 +1556,7 @@ static void draw_title(void)
     rect_fast(0, 146, 128, 46, C_BG);
     draw_text_c(150, "O P Q A GUIAM O DROIDE", C_TEXT, 1);
     draw_text_c(160, "PONTILHADO VIRA SOLIDO", C_TEXT, 1);
-    draw_text_c(172, "DR MARCELO COELHO SILVA", C_ACCENT, 1);
+    draw_text_c(172, "MARCELO COELHO SILVA", C_ACCENT, 1);
     draw_entities();
 #endif
 }

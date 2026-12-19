@@ -10,8 +10,7 @@
  * codigo, grafico ou som original foi copiado; desenhos,
  * regras de pontuacao e sons sao originais, feitos para
  * o hardware do MC-1000.
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 07 do conjunto ZX 81 - MC 1000. Motor no
  * padrao das sequencias 01-06 (3D Defender/3D Monster
@@ -598,7 +597,7 @@ static void sfx_tick(int dt)
 }
 
 
-/* ---------------- estado exposto (smoke le pelo .map) -------- */
+/* ---------------- estado exposto (smoke le pelo.map) -------- */
 
 #if VIDEO_RG6
 #define GROUND_COL COL_BLUE     /* campo preto na fiel */
@@ -624,10 +623,10 @@ int tanks_spawned;
 int spawn_left;                 /* tanques ainda por surgir */
 int spawn_timer;
 int tank_x[MAX_TANK], tank_y[MAX_TANK];   /* centro na tela */
-int tank_z[MAX_TANK];           /* ZMAX longe .. 0 chegou */
+int tank_z[MAX_TANK];           /* ZMAX longe.. 0 chegou */
 unsigned char tank_state[MAX_TANK];       /* 0 fora 1 avanca 2 explode */
 int shell_x[MAX_SHELL], shell_y[MAX_SHELL];
-int shell_z[MAX_SHELL];         /* 600 saiu do cano .. 0 acerta */
+int shell_z[MAX_SHELL];         /* 600 saiu do cano.. 0 acerta */
 unsigned char shell_state[MAX_SHELL];     /* 0 fora 1 voando */
 int hits_taken;                 /* impactos sofridos no casco */
 
@@ -664,7 +663,7 @@ static void mirror_score(void)
         (unsigned char)(hi_score / 10 > 255 ? 255 : hi_score / 10);
 }
 
-/* largura do tanque pela distancia: 8 longe .. 44 perto.
+/* largura do tanque pela distancia: 8 longe.. 44 perto.
  * t/16 (0..100) evita overflow do int de 16 bits. */
 static int tank_w(int i)
 {
@@ -684,7 +683,7 @@ static void tank_place(int i)
     tank_x[i] = tank_sx[i] + tank_drift[i] * t / 100;
     if (tank_x[i] < 24) tank_x[i] = 24;
     if (tank_x[i] > 104) tank_x[i] = 104;
-    tank_y[i] = HORIZON + 4 + t * 56 / 100;   /* 96 .. 152 */
+    tank_y[i] = HORIZON + 4 + t * 56 / 100;   /* 96.. 152 */
 }
 
 /* ---------------- cenario ---------------- */
@@ -1301,7 +1300,7 @@ static void draw_title(void)
     draw_text_c(58, "O P Q A MIRA - M ATIRA", COL_GREEN, 1);
     draw_text_c(68, "PROTEJA O CASCO", COL_GREEN, 1);
     draw_text_c(140, "MARCELO COELHO SILVA", COL_YELLOW, 1);
-    draw_text_c(148, "OAB-ES 28266", COL_YELLOW, 1);
+    draw_text_c(148, "", COL_YELLOW, 1);
     if (hi_score > 0) {
         draw_text(30, 166, "RECORDE", COL_GREEN, 1);
         draw_num(62, 166, hi_score, 6, COL_YELLOW);

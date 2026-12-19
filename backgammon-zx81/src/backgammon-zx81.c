@@ -14,8 +14,7 @@
  * Nenhuma ROM foi baixada e nenhum codigo, texto, desenho
  * ou som original foi copiado; textos em portugues,
  * desenhos, avaliacao da CPU e sons sao originais.
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 11 do conjunto ZX 81 - MC 1000. Motor no padrao
  * das sequencias 01-10: modo de jogo do MC-1000
@@ -1077,7 +1076,7 @@ static void draw_title(void)
         "BARRA E CUBO", "GAMAO 2X, BACK 3X",
         "ORIGEM+DESTINO: EX SX", "Z BARRA - Y RETIRA",
         "NIVEL DA CPU: 1 A 4", "ENTER=NIVEL2 H=AJUDA",
-        "MARCELO COELHO SILVA", "OAB-ES 28266"
+        "MARCELO COELHO SILVA", ""
     };
     int i;
     clear_screen();

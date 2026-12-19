@@ -19,8 +19,7 @@
  * originais, feitos para o hardware do MC-1000. As descricoes
  * publicas nao mencionam hiperespaco nem vida extra, e esta
  * versao tambem nao os tem.
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Motor reaproveitado dos portes anteriores do conjunto
  * ZX 81 - MC 1000 (Galaxians/QS Scramble/QS Asteroids):
@@ -1058,7 +1057,7 @@ static void sfx_tick(int dt)
 
 
 
-/* ---------------- estado exposto (smoke le pelo .map) -------- */
+/* ---------------- estado exposto (smoke le pelo.map) -------- */
 int game_state;                 /* 0 titulo 1 jogando 2 fim */
 int player_x, player_y;         /* nave, px */
 int ship_fx, ship_fy;           /* nave, 1/16 px */
@@ -1975,7 +1974,7 @@ static void draw_title(void)
     draw_text_c(116, "O P GIRA  Q IMPULSO", COL_GREEN, 1);
     draw_text_c(124, "M ATIRA", COL_GREEN, 1);
     draw_text_c(136, "MARCELO COELHO SILVA", COL_YELLOW, 1);
-    draw_text_c(144, "OAB-ES 28266", COL_YELLOW, 1);
+    draw_text_c(144, "", COL_YELLOW, 1);
 }
 
 static void title_screen(void)

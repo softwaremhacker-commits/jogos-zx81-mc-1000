@@ -10,7 +10,7 @@ publicamente conhecidas do jogo (aventura de fantasia em
 capítulos: explorar terras, combater monstros, coletar
 tesouros e recuperar o cristal negro).
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Sequência 05 do conjunto ZX81 → MC-1000. Não publicado no GitHub.
 

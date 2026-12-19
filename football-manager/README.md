@@ -7,7 +7,7 @@ original foi copiado. Times e jogadores são genéricos e inventados,
 criados para o hardware do MC-1000 a partir das regras publicamente
 descritas do jogo.
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Sequência 04 do conjunto ZX81 → MC-1000. Não publicado no GitHub.
 

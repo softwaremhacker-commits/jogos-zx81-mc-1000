@@ -19,7 +19,7 @@
  * copiado. Pontuacao/bonus sao adaptacao declarada (barril pulado
  * 100, escada destruida no pulo 50, bonus decrescente da fase).
  * Sequencia 10 do conjunto "ZX 81 - MC 1000".
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Tres variantes do mesmo fonte: CG6 colorida 128x192 porta
  * $80=$98 (CSS=0); fiel monocromatica RG6/HGR 256x192 (-DMONO)
@@ -1130,9 +1130,9 @@ static void sfx_tick(int dt)
     }
 }
 
-/* ---------------- estado exposto (smoke test le pelo .map) ------- */
+/* ---------------- estado exposto (smoke test le pelo.map) ------- */
 int hero_x, hero_y;
-int hero_level;                 /* viga 0 (baixo) .. 5 (topo) */
+int hero_level;                 /* viga 0 (baixo).. 5 (topo) */
 int level_no;                   /* fase, comeca em 1 */
 unsigned int score;
 int lives;
@@ -2165,7 +2165,7 @@ static void draw_title(void)
         sg_text_el(8, 22, "SALVE A MOCA", COL_GREEN, 1);
     sg_text_el_c(3, 28, "ESCADA SOBE SOZINHA", COL_GREEN);
     sg_text_el_c(8, 33, "O P CORRE M PULA", COL_GREEN);
-    sg_text_el(12, 38, "DR MARCELO", COL_YELLOW, 1);
+    sg_text_el(12, 38, "MARCELO", COL_YELLOW, 1);
     sg_text_el(8, 43, "COELHO SILVA", COL_GREEN, 1);
     hero_x = 52;
     hero_level = 5;
@@ -2206,7 +2206,7 @@ static void draw_title(void)
     rect_fast(0, 162, 128, 30, COL_BLUE);
     draw_text_c(166, "ESCADA SOBE SOZINHA", COL_GREEN, 1);
     draw_text_c(175, "O P CORRE - M PULA", COL_GREEN, 1);
-    draw_text_c(184, "DR MARCELO COELHO SILVA", COL_YELLOW, 1);
+    draw_text_c(184, "MARCELO COELHO SILVA", COL_YELLOW, 1);
     if (hi_score > 0) {
         draw_text(30, 152, "RECORDE", COL_GREEN, 1);
         draw_num(62, 152, hi_score, 5, COL_YELLOW);

@@ -7,7 +7,7 @@ regras. Nenhuma ROM foi baixada e nenhum código, gráfico ou
 som original foi copiado; desenhos vetoriais, valores de
 pontuação e sons são originais.
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Conjunto **ZX 81 - MC 1000**, sequência 09. Não publicado —
 entrega local, aguardando a sincronização do conjunto.
