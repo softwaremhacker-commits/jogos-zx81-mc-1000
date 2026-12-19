@@ -14,7 +14,7 @@ desenho ou som do original foi copiado; mesa, física,
 desenhos e sons foram criados para o hardware do
 MC-1000.
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Sequência 17 do conjunto ZX 81 - MC 1000. Não publicado no GitHub.
 

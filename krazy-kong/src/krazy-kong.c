@@ -15,8 +15,7 @@
  * copiado: estrutura, sprites e sons sao originais, feitos para
  * o hardware do MC-1000. Sequencia 01 do conjunto
  * "Jogos ZX81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Motor reaproveitado dos portes provados (Freeway/H.E.R.O./
  * Pitfall!/Canyon Climber MC-1000, testados no MAME4droid):
@@ -1156,9 +1155,9 @@ static void sfx_tick(int dt)
     }
 }
 
-/* ---------------- estado exposto (smoke test le pelo .map) ------- */
+/* ---------------- estado exposto (smoke test le pelo.map) ------- */
 int hero_x, hero_y;
-int hero_level;                 /* viga 0 (baixo) .. 5 (topo) */
+int hero_level;                 /* viga 0 (baixo).. 5 (topo) */
 int level_no;                   /* fase, comeca em 1 */
 unsigned int score;
 int lives;
@@ -2086,7 +2085,7 @@ static void draw_title(void)
         sg_text_el(8, 22, "SALVE A MOCA", COL_GREEN, 1);
     sg_text_el(0, 28, "O P CORRE Q SOBE", COL_GREEN, 1);
     sg_text_el(4, 33, "A DESCE M PULA", COL_GREEN, 1);
-    sg_text_el(12, 38, "DR MARCELO", COL_YELLOW, 1);
+    sg_text_el(12, 38, "MARCELO", COL_YELLOW, 1);
     sg_text_el(8, 43, "COELHO SILVA", COL_GREEN, 1);
     hero_x = 52;
     hero_level = 5;
@@ -2132,7 +2131,7 @@ static void draw_title(void)
     rect_fast(0, 162, 128, 30, COL_BLUE);
     draw_text_c(166, "O P CORRE Q SOBE A DESCE", COL_GREEN, 1);
     draw_text_c(175, "M OU ESPACO PULA", COL_GREEN, 1);
-    draw_text_c(184, "DR MARCELO COELHO SILVA", COL_YELLOW, 1);
+    draw_text_c(184, "MARCELO COELHO SILVA", COL_YELLOW, 1);
     if (hi_score > 0) {
         draw_text(30, 152, "RECORDE", COL_GREEN, 1);
         draw_num(62, 152, hi_score, 5, COL_YELLOW);

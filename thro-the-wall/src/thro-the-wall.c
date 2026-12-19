@@ -12,8 +12,7 @@
  * nenhum codigo, desenho ou som do original foi copiado: parede,
  * raquete, bola e sons sao originais, feitos para o MC-1000.
  * Sequencia 08 do conjunto "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Regras desta conversao: parede de 9x6 tijolos (fileira de cima
  * vale 60, descendo de 10 em 10 ate 10), tres vidas, velocidade
@@ -864,7 +863,7 @@ static void sfx_tick(int dt)
 }
 
 
-/* ---------------- estado exposto (smoke test le pelo .map) -- */
+/* ---------------- estado exposto (smoke test le pelo.map) -- */
 #define NCOL 9
 #define NROW 6
 #define BRICK_X0 10
@@ -1455,7 +1454,7 @@ static void draw_title(void)
     draw_text(44, 138, speed_name[difficulty - 1], C_YELLOW, 1);
     draw_text_c(158, "O P RAQUETE M SACA", C_GREEN, 1);
     draw_text_c(167, "O P NO TITULO: VELOCIDADE", C_GREEN, 1);
-    draw_text_c(184, "DR MARCELO COELHO SILVA", C_YELLOW, 1);
+    draw_text_c(184, "MARCELO COELHO SILVA", C_YELLOW, 1);
 #endif
 }
 

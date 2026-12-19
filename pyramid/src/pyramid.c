@@ -14,8 +14,7 @@
  * sao originais, feitos para o hardware do MC-1000.
  * Adaptacoes declaradas no README (escolha de 3 a 9
  * camadas, desfazer, recomecar e cursor de joystick).
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 13 do conjunto ZX 81 - MC 1000. Motor no padrao
  * das sequencias 01-12: modo de jogo do MC-1000

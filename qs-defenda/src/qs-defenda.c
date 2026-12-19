@@ -17,8 +17,7 @@
  * foi baixada e nenhum codigo, desenho ou som do original foi
  * copiado: naves, superficie e sons sao originais, feitos para o
  * hardware do MC-1000. Sequencia 08 do conjunto "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Motor no padrao provado das sequencias 01-07:
  *  - Modo de jogo do MC-1000: fita principal -subtype=gaming
@@ -865,14 +864,14 @@ static void sfx_tick(int dt)
     }
 }
 
-/* ---------------- estado exposto (smoke test le pelo .map) -- */
+/* ---------------- estado exposto (smoke test le pelo.map) -- */
 #define NALIEN 8                /* ate oito na tela, como o classico */
 #define NBOLT  6                /* seis misseis do defensor */
 #define NABOLT 4                /* quatro misseis alienigenas */
 #define PLAYER_X 22
 
 int player_y;                   /* x fixo: quem anda e o mundo */
-int thrust_level;               /* 0 base .. 3 thrust maximo */
+int thrust_level;               /* 0 base.. 3 thrust maximo */
 int scroll_x;                   /* avanco acumulado da superficie */
 int wave_no;                    /* onda, comeca em 1 */
 unsigned int score;
@@ -1566,7 +1565,7 @@ static void draw_title(void)
     rect_fast(0, 132, 128, 26, C_SKY);
     draw_text_c(132, "Q SOBE A DESCE P THRUST", C_GREEN, 1);
     draw_text_c(141, "M MISSEL - 9 NAVES - 100 PTS", C_GREEN, 1);
-    draw_text_c(150, "DR MARCELO COELHO SILVA", C_YELLOW, 1);
+    draw_text_c(150, "MARCELO COELHO SILVA", C_YELLOW, 1);
 #endif
 }
 

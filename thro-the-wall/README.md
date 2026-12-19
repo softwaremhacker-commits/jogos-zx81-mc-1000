@@ -8,7 +8,7 @@ públicas do jogo: nenhuma ROM foi baixada e nenhum código, desenho ou
 som do original foi copiado. Parede, raquete, bola e sons foram
 criados para o hardware do MC-1000.
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Sequência 08 do conjunto ZX 81 - MC 1000. Não publicado no GitHub.
 

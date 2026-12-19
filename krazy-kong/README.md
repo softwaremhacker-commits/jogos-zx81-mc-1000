@@ -7,7 +7,7 @@ publicamente descritas: nenhuma ROM foi baixada e nenhum código,
 desenho ou som do original foi copiado. Sequência 01 do conjunto
 "Jogos ZX81 - MC 1000".
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 ![Prévia do jogo](preview.png)
 

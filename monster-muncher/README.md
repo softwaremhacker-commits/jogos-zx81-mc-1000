@@ -7,7 +7,7 @@ desenho, som ou labirinto do original foi copiado. O labirinto de
 16×21 células, os desenhos e os sons foram criados para o hardware
 do MC-1000 a partir das regras publicamente descritas do jogo.
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Sequência 06 do conjunto ZX 81 - MC 1000. Não publicado no GitHub.
 

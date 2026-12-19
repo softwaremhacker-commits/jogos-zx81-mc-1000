@@ -10,7 +10,7 @@ jogo (nave capturada por feixe gravitacional, aviso do
 androide Fred, cruzador que troca cérebros por microchips e
 botão de controle na sala do computador).
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Sequência 06 do conjunto ZX81 → MC-1000. Não publicado no GitHub.
 

@@ -9,7 +9,7 @@ foi copiado: regras numéricas, textos em português,
 desenhos e sons são originais, feitos para o hardware do
 MC-1000.
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Sequência 12 do conjunto **ZX 81 - MC 1000** (repositório
 principal único `zx-81-mc-1000`). Não publicado ainda —

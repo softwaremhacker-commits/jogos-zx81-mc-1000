@@ -17,8 +17,7 @@
  * Adaptacoes declaradas no README (valores em pontos,
  * TIMEX completo acende os bumpers, escolha de
  * velocidade).
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 17 do conjunto ZX 81 - MC 1000. Motor no
  * padrao das sequencias 01-16: modo de jogo do MC-1000
@@ -917,7 +916,7 @@ int ball_x16, ball_y16;
 int flip_l, flip_r, flipper_hits;
 int timex_lit;                  /* mascara das 5 letras */
 int bumpers_lit, bumper_hits, lane_bonus, drains;
-int gauge_letter;               /* 0=A .. 25=Z */
+int gauge_letter;               /* 0=A.. 25=Z */
 static int sfx_timer, lane_armed, stuck_timer;
 static int dirty_gauge, dirty_timex, dirty_bumper, dirty_lower;
 static int gauge_h_drawn;

@@ -16,8 +16,7 @@
  * portugues, feitos para o MC-1000. Adaptacoes declaradas
  * no README (teclas no lugar do parser de frases, codigo
  * final 3-1-4, pontos).
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 15 do conjunto ZX 81 - MC 1000. Motor no padrao
  * das sequencias 01-14: modo de jogo (-subtype=gaming,

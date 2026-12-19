@@ -10,7 +10,7 @@
  * mapa do original foi copiado: os tres andares de 16x12 celulas,
  * os desenhos e os sons sao originais, feitos para o hardware do
  * MC-1000. Sequencia 07 do conjunto "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Regras desta conversao (combate por turnos): andar contra um
  * monstro ataca; depois de cada acao do jogador os monstros agem
@@ -905,7 +905,7 @@ static void sfx_tick(int dt)
     }
 }
 
-/* ---------------- estado exposto (smoke test le pelo .map) -- */
+/* ---------------- estado exposto (smoke test le pelo.map) -- */
 /* posicoes em celulas do castelo: x 0..15, y 0..11 */
 int player_x, player_y;
 int player_hp, max_hp;
@@ -1751,7 +1751,7 @@ static void draw_title(void)
     rect_fast(0, 160, 128, 32, C_BG);
     draw_text_c(162, "O P LADOS Q SOBE A DESCE", C_GREEN, 1);
     draw_text_c(171, "ANDE NO MONSTRO P ATACAR", C_GREEN, 1);
-    draw_text_c(182, "DR MARCELO COELHO SILVA", C_YELLOW, 1);
+    draw_text_c(182, "MARCELO COELHO SILVA", C_YELLOW, 1);
     (void)i;
 #endif
 }

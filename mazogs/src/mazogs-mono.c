@@ -17,8 +17,7 @@
  * original foi copiado: labirinto (gerado por algoritmo proprio
  * a cada nivel), sprites e sons sao originais, feitos para o
  * hardware do MC-1000. Sequencia 01 do conjunto ZX81 - MC 1000.
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * VERSAO FIEL MONOCROMATICA RG6: 256x192, branco sobre preto,
  * porta 0x80 = 0x9E (GM=111, CSS=1), como o ZX81 original.
@@ -632,7 +631,7 @@ static void sfx_tick(int dt)
     }
 }
 
-/* ---------------- estado exposto (smoke test le pelo .map) ------- */
+/* ---------------- estado exposto (smoke test le pelo.map) ------- */
 unsigned char hero_cx, hero_cy;
 unsigned char level_no;
 unsigned int score;

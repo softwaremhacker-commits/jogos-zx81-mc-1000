@@ -18,8 +18,7 @@
  * hardware do MC-1000. Adaptacoes declaradas (ver README):
  * encontro a cada 6-11 passos (em vez de chance a cada
  * casa), dados como maior/menor e limites de tempo proprios.
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 10 do conjunto ZX 81 - MC 1000. Motor no padrao
  * das sequencias 01-09: modo de jogo do MC-1000
@@ -667,7 +666,7 @@ static void sfx(int kind)
 #define sfx_doom()    sfx(4)
 
 /* ---------------- o parque --------------------------------------
- * Mapa original 15x11: # = cerca viva, . = caminho, S inicio,
+ * Mapa original 15x11: # = cerca viva,. = caminho, S inicio,
  * F fim. Caminho minimo S->F de 64 passos (conferido por BFS);
  * todos os caminhos sao alcancaveis. */
 #define MAP_W 15
@@ -849,7 +848,7 @@ static void draw_title(void)
     draw_line(2, "DE S A F", C_HI);
     draw_line(3, "SEM CAIR FORA", C_HI);
     draw_line(4, "MARCELO COELHO", C_TXT);
-    draw_line(5, "OAB-ES 28266", C_TXT);
+    draw_line(5, "", C_TXT);
     draw_line(6, "ENTER COMECA", C_HI);
     draw_line(7, "H AJUDA", C_HI);
 }

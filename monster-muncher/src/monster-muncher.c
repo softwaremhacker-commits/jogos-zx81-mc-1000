@@ -12,8 +12,7 @@
  * labirinto do original foi copiado: o labirinto de 16x21 celulas,
  * os desenhos e os sons sao originais, feitos para o hardware do
  * MC-1000. Sequencia 06 do conjunto "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Regras desta conversao: ponto 10, pilula 50, monstro comido em
  * sequencia na mesma pilula 100/200/400/800, fruta 100 na fase 1
@@ -893,7 +892,7 @@ static void sfx_tick(int dt)
     }
 }
 
-/* ---------------- estado exposto (smoke test le pelo .map) -- */
+/* ---------------- estado exposto (smoke test le pelo.map) -- */
 /* posicoes em pixels do labirinto: x 0..127, y 0..167 (sem HUD) */
 int player_x, player_y;
 int player_dir, desired_dir;
@@ -935,7 +934,7 @@ static const char *const maze_def[ROWS] = {
     "###..######..###",
     "#..............#",
     "#.##.##  ##.##.#",
-    " ....#    #.... ",
+    "....#    #.... ",
     "#.##.#....#.##.#",
     "#...#......#...#",
     "#.##.#.##.#.##.#",
@@ -1845,7 +1844,7 @@ static void draw_title(void)
     rect_fast(0, 160, 128, 32, C_BG);
     draw_text_c(162, "O P LADOS Q SOBE A DESCE", C_GREEN, 1);
     draw_text_c(171, "PILULA: COMA OS MONSTROS", C_GREEN, 1);
-    draw_text_c(182, "DR MARCELO COELHO SILVA", C_YELLOW, 1);
+    draw_text_c(182, "MARCELO COELHO SILVA", C_YELLOW, 1);
     drawn_player = 0;
     for (i = 0; i < NMON; i++)
         drawn_mon[i] = 0;

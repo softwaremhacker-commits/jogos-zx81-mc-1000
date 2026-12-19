@@ -22,8 +22,7 @@
  * Adaptacoes declaradas no README (mapa 11x11 sempre
  * visivel, M mostra a legenda, vocabulario em teclas,
  * cadeia de objetivos proprios).
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 12 do conjunto ZX 81 - MC 1000. Motor no padrao
  * das sequencias 01-11: modo de jogo do MC-1000
@@ -934,7 +933,7 @@ static void draw_title(void)
         "ANDA: Q W E / A D / Z X C",
         "M MAPA H AJUDA I ITENS",
         "MARCELO COELHO SILVA",
-        "OAB-ES 28266"
+        ""
     };
     int i;
     clear_screen();

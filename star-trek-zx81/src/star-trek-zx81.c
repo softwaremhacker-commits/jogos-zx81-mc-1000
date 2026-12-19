@@ -19,8 +19,7 @@
  * valores numericos e sons sao originais. Adaptacoes
  * declaradas no README (grade interna 8x8, rumos 1-8,
  * fator de warp 1-4, custos e danos proprios).
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 10 do conjunto ZX 81 - MC 1000. Motor no padrao
  * das sequencias 01-09: modo de jogo do MC-1000
@@ -810,7 +809,7 @@ static void draw_title(void)
         "A DATA ESTELAR 3290", "1 WARP 2 VARREDURA",
         "3 TORPEDO 4 PHASER", "5 ESCUDOS 6 COMANDOS",
         "IMPULSO: A W D X", "MARCELO COELHO SILVA",
-        "OAB-ES 28266"
+        ""
     };
     int i;
     clear_screen();

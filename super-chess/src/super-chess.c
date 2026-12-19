@@ -16,8 +16,7 @@
  * pecas, sons e motor sao originais, feitos para o
  * hardware do MC-1000. Adaptacoes e cortes declarados
  * no README (busca limitada para caber em 16 KB).
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 15 do conjunto ZX 81 - MC 1000. Motor no
  * padrao das sequencias 01-14: modo de jogo do MC-1000
@@ -966,7 +965,7 @@ static void sfx(int kind)
 
 /* estados: 0 titulo 1 ajuda 2 jogo 3 fim 4 promocao */
 int game_state;
-signed char board[64];          /* a1=0 .. h8=63; +brancas -pretas */
+signed char board[64];          /* a1=0.. h8=63; +brancas -pretas */
 int side, castle, ep_sq, halfmove, ply_count;
 int level, style, mode, human_side, flipped;
 int cursor_sq, selected_sq, last_from, last_to;
@@ -3424,8 +3423,8 @@ static void draw_title(void)
         txt_center1(82 + i * 10, opts[i], C_TXT);
     draw_line(8, "M COMECA", C_MARK);
     txt_center1(152, "FOGO = JOYSTICK", C_TXT);
-    txt_center1(172, "DR MARCELO COELHO SILVA", C_TXT);
-    txt_center1(181, "ADVOGADO OAB-ES 28266", C_TXT);
+    txt_center1(172, "MARCELO COELHO SILVA", C_TXT);
+    txt_center1(181, "", C_TXT);
 #endif
 }
 

@@ -12,8 +12,7 @@
  * nenhum codigo, grafico ou som original foi copiado;
  * desenhos e sons sao originais, feitos para o hardware do
  * MC-1000 a partir de descricoes publicas das regras.
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Tres versoes do mesmo fonte (-DVIDEO_MODE=0/1/2), mesma
  * logica e mesmas coordenadas logicas 128x192:
@@ -821,7 +820,7 @@ static void sfx_tick(int dt)
     }
 }
 
-/* ---------------- estado exposto (smoke le pelo .map) -------- */
+/* ---------------- estado exposto (smoke le pelo.map) -------- */
 int game_state;                 /* 0 titulo 1 jogando 2 fim */
 int player_x;
 unsigned int score;
@@ -1822,7 +1821,7 @@ static void draw_title(void)
     draw_showcase_alien(4, 46, 24);
     draw_text_c(28, "O P MOVE  M ATIRA", COL_GREEN, 1);
     draw_text_c(33, "MARCELO COELHO", COL_YELLOW, 1);
-    draw_text_c(39, "SILVA OAB-ES", COL_YELLOW, 1);
+    draw_text_c(39, "SILVA", COL_YELLOW, 1);
     if (hi_score > 0) {
         draw_text(8, 35, "RECORDE", COL_GREEN, 1);
         draw_num(38, 35, hi_score, 6, COL_YELLOW);
@@ -1848,7 +1847,7 @@ static void draw_title(void)
     draw_text_c(96, "O P MOVE  M ATIRA", COL_GREEN, 1);
     draw_text_c(106, "UM TIRO POR VEZ", COL_GREEN, 1);
     draw_text_c(120, "MARCELO COELHO SILVA", COL_YELLOW, 1);
-    draw_text_c(128, "OAB-ES 28266", COL_YELLOW, 1);
+    draw_text_c(128, "", COL_YELLOW, 1);
     if (hi_score > 0) {
         draw_text(30, 140, "RECORDE", COL_GREEN, 1);
         draw_num(62, 140, hi_score, 6, COL_YELLOW);

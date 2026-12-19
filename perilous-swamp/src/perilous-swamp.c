@@ -20,8 +20,7 @@
  * desenhos, valores numericos e sons sao originais.
  * Adaptacoes declaradas no README (mapa sempre visivel e
  * ampliavel com M, saida na casa inicial, valores proprios).
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 11 do conjunto ZX 81 - MC 1000. Motor no padrao
  * das sequencias 01-10: modo de jogo do MC-1000
@@ -861,7 +860,7 @@ static void draw_title(void)
         "SUBORNE (S), FUJA (F) OU",
         "USE MAGIA (M). M=MAPA",
         "MARCELO COELHO SILVA",
-        "OAB-ES 28266"
+        ""
     };
     int i;
     clear_screen();

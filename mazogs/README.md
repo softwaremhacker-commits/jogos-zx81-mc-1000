@@ -6,7 +6,7 @@ foi baixada e nenhum código, desenho ou som do original foi copiado.
 Labirinto, sprites e sons foram criados para o hardware do MC-1000 a
 partir das regras publicamente descritas do jogo.
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Sequência 01 do conjunto ZX81 → MC-1000. Não publicado no GitHub.
 
@@ -52,7 +52,7 @@ mensagens da versão SG6 vão em letras de bloco, sem troca de porta no
 meio do quadro. Cada célula de caractere do SG6 (2×3 blocos) tem uma
 cor só. O **EMU1000 só renderiza SG4**: a versão SG6 nele aparece como
 SG4; ela foi testada em harness próprio que decodifica o SG6
-(`tests/smoke_z80.py ... sg6`) e ainda não foi conferida no MAME4droid
+(`tests/smoke_z80.py... sg6`) e ainda não foi conferida no MAME4droid
 nem em hardware real.
 
 ## Como carregar

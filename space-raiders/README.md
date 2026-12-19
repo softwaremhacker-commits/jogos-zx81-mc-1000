@@ -5,8 +5,7 @@ Space Invaders para o Sinclair ZX81) para o **CCE MC-1000**,
 recriada do zero em C (z88dk, alvo `+mc1000`) a partir de
 descrições públicas das regras. Nenhuma ROM foi baixada e
 nenhum código, gráfico ou som original foi copiado; desenhos
-e sons são originais. **Preparado pelo Dr. Marcelo Coelho
-Silva, advogado OAB-ES 28266.**
+e sons são originais. **Preparado por Marcelo Coelho Silva.**
 
 Conjunto **ZX 81 - MC 1000**, sequência 02. Motor reaproveitado
 dos portes anteriores (Galaxians/Mazogs MC-1000, sequência 01):

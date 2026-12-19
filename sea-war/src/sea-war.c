@@ -15,8 +15,7 @@
  * movimento. Nenhuma ROM foi baixada e nenhum codigo, desenho ou
  * som do original foi copiado. Sequencia 09 do conjunto
  * "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Motor no padrao provado das sequencias 01-08: modo de jogo do
  * MC-1000 (fita -subtype=gaming/TLOAD, pagina 0x0100-0x01FF
@@ -869,7 +868,7 @@ static void sfx_tick(int dt)
     }
 }
 
-/* ---------------- estado exposto (smoke test le pelo .map) -- */
+/* ---------------- estado exposto (smoke test le pelo.map) -- */
 #define NUBOAT 4
 #define NHELI  2
 #define NTORP  3
@@ -1785,7 +1784,7 @@ static void draw_title(void)
     rect_fast(10, 64, 108, 30, C_HUD);
     draw_text_c(68, "SEA WAR", C_RED, 2);
     draw_text_c(66, "SEA WAR", C_NUM, 2);
-    draw_text_c(84, "DR MARCELO COELHO SILVA", C_TXT, 1);
+    draw_text_c(84, "MARCELO COELHO SILVA", C_TXT, 1);
     rect_fast(0, 146, 128, 30, C_WATER);
     draw_text_c(148, "Q SOBE A DESCE P AVANCA", C_TXT, 1);
     draw_text_c(157, "M TORPEDO - N MISSEL P CIMA", C_TXT, 1);

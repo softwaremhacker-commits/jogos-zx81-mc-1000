@@ -20,8 +20,7 @@
  * compraveis, investimento com dividendos por porto,
  * atracacao cronometrada a cada chegada, meta de
  * patrimonio de 20.000 creditos na Capital em 50 dias.
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 12 do conjunto ZX 81 - MC 1000. Motor no padrao
  * das sequencias 01-11: modo de jogo do MC-1000
@@ -1071,7 +1070,7 @@ static void draw_title(void)
     draw_text_c(102, "META: 20000 NA CAPITAL", C_HI);
     draw_text_c(116, "INVISTA-NEGOCIE-VOE", C_TXT);
     draw_text_c(132, "MARCELO COELHO SILVA", C_TXT);
-    draw_text_c(140, "OAB-ES 28266", C_TXT);
+    draw_text_c(140, "", C_TXT);
     if (hi_credits > 0) {
         draw_text(30, 152, "RECORDE", C_HI);
         draw_num(62, 152, hi_credits, C_TXT);

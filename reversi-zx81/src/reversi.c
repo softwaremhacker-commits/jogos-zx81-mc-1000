@@ -21,8 +21,7 @@
  * (cursor com lances legais marcados no lugar de digitar
  * coordenadas, tres niveis no lugar dos nove, modos 2
  * jogadores e demonstracao).
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 16 do conjunto ZX 81 - MC 1000. Motor no
  * padrao das sequencias 01-15: modo de jogo do MC-1000

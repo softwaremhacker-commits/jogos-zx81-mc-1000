@@ -26,8 +26,7 @@ ordem fome → medo → tédio; o Portão Final pede o código
 conversão. Não há prêmio de verdade escondido — o
 relógio de sol é só o da tela.
 
-**Preparado pelo Dr. Marcelo Coelho Silva, advogado
-OAB-ES 28266.**
+**Preparado por Marcelo Coelho Silva.**
 
 Sequência 15 do conjunto ZX 81 - MC 1000. Não publicado
 no GitHub.
@@ -127,7 +126,7 @@ o fogo abre).
   **3** leste, **6** sul, **9** oeste, **2/5/8/11** nas
   diagonais (1, 4, 7 e 10 valem pela diagonal vizinha) —
   e aperte **M** ou espaço. As saídas do local aparecem
-  na tela ("SAIDAS ...") e a hora escolhida fica em
+  na tela ("SAIDAS...") e a hora escolhida fica em
   "H=...".
 - **T** pega o objeto do local, **V** gira o objeto
   selecionado da mochila, **G** entrega o selecionado ao

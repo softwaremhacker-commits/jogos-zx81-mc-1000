@@ -15,8 +15,7 @@
  * baixada e nenhum codigo, desenho ou som original foi
  * copiado; formacao, valores, desenhos e sons sao
  * originais, feitos para o hardware do MC-1000.
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 13 do conjunto ZX 81 - MC 1000. Motor no
  * padrao das sequencias 01-12: modo de jogo do MC-1000

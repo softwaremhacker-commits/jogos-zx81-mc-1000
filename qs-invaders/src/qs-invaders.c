@@ -16,8 +16,7 @@
  * copiado; invasores, canhao, escudos, disco e sons foram
  * criados para o hardware do MC-1000.
  * Sequencia 11 do conjunto "ZX 81 - MC 1000".
- * Credito: Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Credito: Preparado por Marcelo Coelho Silva.
  *
  * Regras desta conversao: formacao 7x13 (91) que marcha de um
  * lado ao outro, desce ao bater na borda e acelera conforme e
@@ -998,7 +997,7 @@ static void sfx_tick(int dt)
 
 
 
-/* ---------------- estado exposto (smoke le pelo .map) -------- */
+/* ---------------- estado exposto (smoke le pelo.map) -------- */
 #define ROWS_A   7
 #define COLS_A   13
 #define N_ALIENS 91

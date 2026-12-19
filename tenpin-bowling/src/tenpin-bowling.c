@@ -17,8 +17,7 @@
  * para o hardware do MC-1000. Adaptacoes declaradas no
  * README (mira posicional + medidor de forca oscilante +
  * efeito durante a rolagem).
- * Preparado pelo Dr. Marcelo Coelho Silva, advogado
- * OAB-ES 28266.
+ * Preparado por Marcelo Coelho Silva.
  *
  * Sequencia 17 do conjunto ZX 81 - MC 1000. Motor no
  * padrao das sequencias 01-16: modo de jogo do MC-1000
