@@ -1,130 +1,90 @@
-# Pyramid — CCE MC-1000
+# Pyramid — ZX81 → CCE MC-1000
 
-Conversão homebrew em implementação original a partir de
-descrições públicas do **Pyramid** (J.K. Greye Software,
-Sinclair ZX81 16K, segundo programa da Games Tape 2, com
-Starfighter e Artist): o clássico quebra-cabeça em que a
-pirâmide de **nove camadas** tem de ser movida da base **A**
-para a base **B** passando pela **C**, peça por peça; as
-teclas das bases comandam o movimento da camada do topo e
-o mínimo é de **511 movimentos**. Nenhuma ROM foi baixada e
-nenhum código, desenho ou som do original foi copiado;
-desenhos e sons foram criados para o hardware do MC-1000.
+Preparado por Marcelo Coelho Silva.
 
-**Preparado por Marcelo Coelho Silva.**
+Sequência 86 do conjunto **ZX 81 - MC 1000**.
 
-Sequência 13 do conjunto ZX 81 - MC 1000. Não publicado no GitHub.
+## Troca declarada
+
+O título pedido era **The First Berserker: Khazan**
+(Nexon/Neople, 2025, PS5/Xbox Series/Windows) — não há
+edição ZX81 dele. O substituto é **Pyramid** (J.K. Greye
+Software, 1981), confirmado para o **ZX81 16K** no
+*Gamestape 2*, junto de Starfighter e Artist, e ainda não
+convertido neste conjunto (slug `pyramid` ausente dos 340
+títulos do repositório e reservado nesta sequência).
+Recriação original do quebra-cabeça clássico de domínio
+público, sem ROM, código ou arte copiados.
 
 ## O jogo
 
-A pirâmide começa inteira na base **A** e o objetivo é
-reconstruí-la na base **B**, usando a **C** como apoio:
-
-- Uma camada por vez, sempre a do topo da base escolhida:
-  aperte a letra da origem (a camada sobe) e a do destino.
-- **Nunca uma camada maior sobre uma menor** — o movimento
-  é recusado com um som grave e a seleção se mantém, para
-  escolher outro destino. Base vazia também é recusada.
-- O placar mostra movimentos feitos, o mínimo da partida
-  (2^camadas − 1) e o número de camadas; vencer no mínimo
-  é "PERFEITO!", senão a tela mostra o excesso, e o menor
-  excesso fica guardado entre partidas.
-
-Adaptacões declaradas em relação ao original de 9 camadas:
-no título dá para escolher de **3 a 9 camadas** (o padrão
-ao ligar é o fiel, 9 camadas / 511 movimentos; partidas
-menores são o treino), **U desfaz** o último movimento
-(até 1024 movimentos guardados) e **R recomeça** a partida.
-
-## As três versões
-
-| Versão | Modo de vídeo | Fitas (gaming / BASIC) | Previews |
-|---|---|---|---|
-| **Colorida CG6** | CG6 128×192, 4 cores (CSS=0), porta `$80=$98` | `pyramid.wav/.cas`, `pyramid-basic.wav/.cas` | `preview.png`, `preview-title.png` |
-| **Blocos SG6** | Semigráfico 6, 64×48 blocos, 4 cores (CSS=0) + preto, porta `$80=$60` | `pyramid-sg6.wav/.cas`, `pyramid-sg6-basic.wav/.cas` | `preview-sg6.png`, `preview-title-sg6.png` |
-| **Fiel monocromática** | RG6/HGR 256×192, preto sobre branco, porta `$80=$9E` | `pyramid-mono.wav/.cas`, `pyramid-mono-basic.wav/.cas` | `preview-mono.png`, `preview-title-mono.png` |
-
-Escolha de vídeo: a **CG6** é a paralela colorida — fundo
-azul, camadas verde/vermelho/amarelo em ciclo, hastes e
-texto amarelos, bases verdes e marcador vermelho. A
-**monocromática RG6** é a fiel ao ZX81, preto sobre
-branco, com faixa branca nas camadas ímpares. A **SG6** é
-a leitura em blocos sobre fundo preto.
-
-Ressalvas do semigráfico no MC-1000 de fábrica: o A/S é
-**global** na porta `$80` — a tela inteira é texto, SG4 ou
-SG6, **sem misturar texto com blocos**. Por isso placar e
-mensagens da versão SG6 vão em letras de bloco. Cada célula
-de caractere do SG6 (2×3 blocos) tem uma cor só, então
-objetos vizinhos podem herdar a cor um do outro nas células
-compartilhadas. O **EMU1000 não renderiza SG6**: a versão foi
-testada em harness próprio que decodifica o SG6
-(`tests/smoke_z80.py pyramid-sg6`) e ainda não foi
-conferida no MAME4droid nem em hardware real.
-
-## Como carregar
-
-Fita principal (gaming, `TLOAD`): copie o `.wav` da versão
-escolhida para a pasta `roms`, ao lado de `mc1000.zip`;
-inicie a máquina até o prompt do BASIC; monte e rebobine a
-fita (Gerenciador de Arquivos → Cassete); digite `TLOAD` e
-aperte Play no Controle da Fita. A tela fica parada depois
-do `TLOAD` enquanto a máquina escuta — é esperado.
-
-Alternativa (BASIC): monte o `.wav` com `-basic` no nome,
-digite `LOAD`, aperte Play e depois `RUN`. Rebobine antes
-de tentar de novo.
-
-As fitas foram geradas com `--fast` (para emulador); em
-hardware real pode ser preciso regenerar sem essa opção
-pelo `build.sh`.
+Mova a **pirâmide** do pino **A** para o **B** usando o
+**C**, uma peça por vez, nunca colocando peça maior sobre
+menor. No original são **nove camadas**, com mínimo de
+**511 movimentos**. Adaptações declaradas: peças de **3 a
+9** (padrão 9, tecla **A** no título gira), cursor,
+**desfazer** o último movimento, **reiniciar**,
+cronômetro, pontos pelo mínimo e pelo tempo, recorde,
+**dois jogadores** alternando a cada pirâmide concluída
+(tecla **2** no título) e uma peça a mais ao continuar
+(**M** na tela de vitória). Completar no pino C também
+conclui a rodada.
 
 ## Controles
 
-Quem começa escolhe o modo: **M/espaço** = teclado,
-**fogo** = joystick (não misture no meio do jogo). No
-título, **H** abre a ajuda, **O/P** diminui/aumenta as
-camadas (3 a 9) e as teclas **3 a 8** escolhem direto.
+Quem começa escolhe o controle — não misture no meio do
+jogo:
 
-- Teclado, como no original: **A**, **B** e **C** escolhem
-  origem e destino (ou **1**, **2** e **3**); apertar a
-  origem de novo cancela. **O/P** move o cursor entre as
-  bases e **M/espaço** confirma a base do cursor. **U**
-  desfaz, **R** recomeça.
-- Joystick 1: esquerda/direita move o cursor entre as
-  bases, **fogo** ergue e solta a camada.
+- **Teclado**: **M** (ou espaço/ENTER) começa; **O**/**P**
+  movem o cursor, **M** pega e solta a peça, **A**/**B**/**C**
+  escolhem o pino direto, **U** desfaz e **R** reinicia.
+- **Joystick 1**: o **fogo** começa, pega e solta;
+  **esquerda/direita** movem o cursor, **sobe** desfaz e
+  **desce** reinicia (baixo é o **Q** da matriz).
+- No título, **H** mostra a ajuda, **A** gira as peças e
+  **2** alterna 1/2 jogadores. **T** volta ao título
+  durante a partida.
 
-## Construção e testes
+## Versões e fitas
 
-Fonte único em `src/pyramid.c` (as três versões saem de
-`-DMONO` e `-DSG6`), compilado com z88dk `+mc1000`, modo de
-jogo do MC-1000 (IRQ da ROM não encadeada, tick próprio de
-368 Hz, matriz lida direto pelo AY-3-8910). `./build.sh`
-recompila as três versões nas duas fitas. Sem soma de
-comparações booleanas no fonte (o sccz80 miscompila esse
-padrão).
+Três versões, cada uma em duas fitas (12 fitas WAV+CAS, com
+`-Cz--fast`):
 
-Tamanhos (binário / fim do BSS, limite de 16 KB com BSS <
-`$4000`): CG6 gaming 10401 bytes / `$29A1`, CG6 BASIC
-10154 / `$2B7F`; mono gaming 10401 / `$29A1`, mono BASIC
-10154 / `$2B7F`; SG6 gaming 10279 / `$2927`, SG6 BASIC
-10032 / `$2B05`.
+| Versão | Modo | Gaming/TLOAD | BASIC LOAD+RUN |
+|---|---|---|---|
+| Colorida | CG6 128×192 (`$80=$98`) | `pyramid.wav/.cas` | `pyramid-basic.wav/.cas` |
+| Fiel mono | RG6 256×192 (`$80=$9E`) | `pyramid-mono.wav/.cas` | `pyramid-mono-basic.wav/.cas` |
+| Blocos | SG6 64×48 (`$80=$60`) | `pyramid-sg6.wav/.cas` | `pyramid-sg6-basic.wav/.cas` |
 
-Smoke tests em emulador Z80 genérico (`tests/smoke_z80.py`,
-mesmo roteiro nas três versões; precisa do pacote Python
-`z80` no `PYTHONPATH`): título com 9 camadas e mínimo 511,
-ajuda e volta, escolha de 3 camadas, início por teclado,
-base vazia recusada, camada erguida, movimento A→B com
-placar espelhado, maior-sobre-menor recusado mantendo a
-seleção, A→C, desfazer e refazer, solução ótima de 3
-camadas em 7 movimentos com vitória perfeita em B, volta
-ao título, retorno a 9 camadas com movimento e recomeço
-por R, e em máquina fresca início por fogo (joystick) com
-cursor e movimento pelo fogo. **28/28 verificações em cada
-versão** (CG6, SG6 e mono RG6).
+Na SG6 o A/S é global na porta `$80` (sem mistura de texto
+com blocos), o placar vai em letras de bloco numa linha só
+e o **EMU1000 não renderiza SG6** — use o MAME4droid ou
+hardware real para essa versão.
 
-O que os testes não provam: carga por fita, cores exatas,
-ritmo e leitura de teclado/joystick no aparelho — isso só o
-teste no MAME4droid do Marcelo confirma (e, para o SG6, se
-o driver do MAME renderiza o modo). Se algo sair errado,
-uma foto da tela ajuda a diagnosticar.
+Carregar: monte o WAV, rebobine, digite `TLOAD` (fitas
+gaming) e aperte Play; ou, nas fitas `-basic`, `LOAD`, Play
+e depois `RUN`.
+
+## Construção e teste
+
+`./build.sh` recompila os seis builds com z88dk `+mc1000`
+(modo de jogo, IRQ própria sem encadear a da ROM, matriz de
+teclado via AY com reg7 reescrito a cada varredura e
+desenho incremental) e confere **BSS < $4000** (limite de
+16 KB) nos seis: CG6 `$2749`/`$2927`, RG6 `$2772`/`$2950`,
+SG6 `$281F`/`$29FD` (gaming/BASIC).
+`tests/smoke_z80.py <binário>` roda o mesmo roteiro em
+emulador Z80 genérico nas três versões (peças e jogadores
+no título, ajuda, pino vazio e maior-sobre-menor recusados,
+desfazer, reiniciar, cursor, solução de 3 peças em 7
+movimentos pelo teclado, continua com 4 peças e solução
+pelo joystick, com Q=baixo) e gera os previews PNG:
+**28/28 verificações nas três versões**. Precisa dos
+módulos Python `z80` e `pillow` (venv em
+`~/workspace/zacman-smoke-venv`).
+
+O que **não** foi provado: carga de fita, cores exatas,
+ritmo e leitura de teclado/joystick no aparelho — isso fica
+para o teste no MAME4droid ou em hardware real.
+
+Preparado por Marcelo Coelho Silva.

@@ -1,9 +1,10 @@
 #!/bin/sh
-# Recompila o PYRAMID MC-1000 nas tres variantes (colorida
-# CG6, monocromatica fiel RG6/HGR -DMONO e semigrafica de
-# blocos SG6 -DSG6), cada uma com a fita
+# Recompila o PYRAMID ZX81 MC-1000 nas tres variantes
+# (colorida CG6, monocromatica fiel RG6/HGR -DMONO e
+# semigrafica de blocos SG6 -DSG6), cada uma com a fita
 # principal (TLOAD/gaming) e a alternativa (BASIC LOAD+RUN).
 # Usa o z88dk local do projeto do Freeway se existir, senao o do PATH.
+# Confere BSS < $4000 (limite 16 KB) nos seis builds.
 set -e
 cd "$(dirname "$0")"
 if [ -x "$HOME/workspace/projects/freeway-mc1000/tools/z88dk/bin/zcc" ]; then
@@ -12,18 +13,21 @@ if [ -x "$HOME/workspace/projects/freeway-mc1000/tools/z88dk/bin/zcc" ]; then
     ZCCCFG="$Z88DK_HOME/lib/config"
     export Z88DK_HOME PATH ZCCCFG
 fi
-zcc +mc1000 -subtype=gaming -create-app -m -O3 -Cz--audio -Cz--fast -o pyramid src/pyramid.c
-cp pyramid pyramid.bin
-zcc +mc1000 -create-app -m -O3 -Cz--audio -Cz--fast -o pyramid-basic src/pyramid.c
-cp pyramid-basic pyramid-basic.bin
-zcc +mc1000 -subtype=gaming -create-app -m -O3 -DMONO -Cz--audio -Cz--fast -o pyramid-mono src/pyramid.c
-cp pyramid-mono pyramid-mono.bin
-zcc +mc1000 -create-app -m -O3 -DMONO -Cz--audio -Cz--fast -o pyramid-mono-basic src/pyramid.c
-cp pyramid-mono-basic pyramid-mono-basic.bin
-zcc +mc1000 -subtype=gaming -create-app -m -O3 -DSG6 -Cz--audio -Cz--fast -o pyramid-sg6 src/pyramid.c
-cp pyramid-sg6 pyramid-sg6.bin
-zcc +mc1000 -create-app -m -O3 -DSG6 -Cz--audio -Cz--fast -o pyramid-sg6-basic src/pyramid.c
-cp pyramid-sg6-basic pyramid-sg6-basic.bin
+build_one() {
+    out="$1"; shift
+    zcc +mc1000 "$@" -create-app -m -O3 -Cz--audio -Cz--fast -o "$out" src/pyramid.c
+    cp "$out" "$out.bin"
+    bss=$(grep -E '^__BSS_END_head' "$out.map" | sed -E 's/.*\$([0-9A-Fa-f]+).*/\1/')
+    echo "$out.bin $(wc -c < "$out.bin") bytes BSS_END=\$$bss"
+    python3 -c "import sys; sys.exit(0 if int('$bss',16) < 0x4000 else 1)" || {
+        echo "ERRO: BSS de $out >= \$4000"; exit 1; }
+}
+build_one pyramid -subtype=gaming
+build_one pyramid-basic
+build_one pyramid-mono -subtype=gaming -DMONO
+build_one pyramid-mono-basic -DMONO
+build_one pyramid-sg6 -subtype=gaming -DSG6
+build_one pyramid-sg6-basic -DSG6
 ls -lh pyramid.bin pyramid.cas pyramid.wav \
        pyramid-basic.bin pyramid-basic.cas pyramid-basic.wav \
        pyramid-mono.bin pyramid-mono.cas pyramid-mono.wav \

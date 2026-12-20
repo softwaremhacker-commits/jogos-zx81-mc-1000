@@ -1,33 +1,5 @@
 #!/usr/bin/env python3
-"""Smoke test do binario do PYRAMID num emulador Z80.
-
-Nao usa a BIOS do MC-1000: carrega o binario em 0x0100, entra em
-0x0200 (modo gaming/TLOAD do z88dk), simula as portas do
-AY-3-8910 e a porta 0x80, dispara o interrupt de 368 Hz e confere
-a VRAM (0x8000). Roda nas tres variantes: CG6 colorida 128x192
-(pyramid, porta 0x98), fiel monocromatica RG6/HGR
-256x192 (pyramid-mono, porta 0x9E) e blocos SG6 64x48
-elementos (pyramid-sg6, porta 0x60; detectadas pelo
-nome). O SG6 e renderizado aqui pelo datasheet do MC6847
-(D7:D6 cor, pares de elementos, apagado = preto), pois o
-EMU1000 nao renderiza SG6. Variaveis lidas pelos enderecos do
-.map. A simulacao do AY impoe a direcao do registrador 7
-(comeca errado de proposito): sem reescrever o reg7 a cada
-varredura, nenhuma tecla aparece. Matriz completa: linha r pelo
-latch ~(1<<r), colunas @ABCDEFG / HIJKLMNO / PQRSTUVW /
-XYZ[\\]^_ ([ = ENTER, \\ = espaco, ] = DEL) / 01234567 /
-89:;,-./
-
-Roteiro digitado de verdade na matriz, mesmo nas tres versoes:
-titulo (9 camadas, minimo 511), ajuda e volta, escolha de
-3 camadas, inicio por teclado, base vazia recusada, camada
-erguida, movimento A-B, maior-sobre-menor recusado mantendo
-a selecao, A-C, desfazer e refazer, solucao otima de 3
-camadas em 7 movimentos com vitoria perfeita, volta ao
-titulo, 9 camadas fiéis com recomeco R; em maquina fresca,
-inicio por fogo (joystick, 9 camadas) com cursor e movimento
-pelo fogo.
-"""
+"""Smoke PYRAMID (substituto de The First Berserker: Khazan, sem edicao ZX81). Matriz simulada, mesmo roteiro nas 3 versoes, sem pokes: pecas/jogadores no titulo, ajuda, pino vazio e maior-sobre-menor recusados, desfazer, reiniciar, cursor O/P, solucao de 3 pecas em 7 movimentos pelo teclado, continua com 4 pecas, e solucao pelo joystick (I desfaz, Q=baixo reinicia)."""
 import re
 import sys
 import z80
@@ -54,11 +26,23 @@ try:
             symbols[mm.group(1)] = int(mm.group(2), 16)
 except OSError:
     pass
-for name in ("_game_state", "_layers", "_moves", "_min_moves",
-             "_selected", "_cursor_pad", "_illegal", "_undos",
-             "_wins", "_best_excess", "_score", "_stack_h",
-             "_disk_pad", "_control_joystick_mode", "_ticks",
-             "__BSS_END_head"):
+for name in ("_game_state", "_score", "_hi_score",
+             "_round_no", "_games", "_frame_no",
+             "_lives", "_level_no", "_skill_mode",
+             "_player_x", "_player_y",
+             "_deaths", "_hits_no", "_shots_no",
+             "_time_left", "_target_x", "_end_reason",
+             "_control_joystick_mode", "_players_mode",
+             "_timer_no", "_cross_no", "_safe_up",
+             "_phase_no", "_kills_no", "_quota_no",
+             "_cell_x", "_cell_y", "_treasure_got",
+             "_enemy_no", "_cur_player", "_boss_x", "_boss_y",
+             "_boss_hp", "_facing_no", "_mini_no",
+             "_target_y", "_discs_no", "_moves_no",
+             "_par_no", "_cursor_peg", "_selected_peg",
+             "_held_disc", "_wins_no", "_bad_no",
+             "_undo_no", "_peg_height",
+             "_ticks", "__BSS_END_head"):
     if name not in symbols:
         print("SMOKE TEST: FALHOU (sem simbolo", name,
               "no .map; rode ./build.sh)")
@@ -130,16 +114,22 @@ class Sim:
             self.m.run()
             self.m.on_handle_active_int()
 
-    def press(self, ch, sec=0.20):
+    def press(self, ch, sec=0.8):
         line, mask = KEY_POS[ch]
         self.pressed[line] = mask
         self.run(sec)
         self.pressed[line] = 0
         self.run(sec)
 
-    def type_text(self, text):
-        for ch in text:
-            self.press(ch)
+    def press2(self, ch1, ch2, sec=0.8):
+        l1, m1 = KEY_POS[ch1]
+        l2, m2 = KEY_POS[ch2]
+        self.pressed[l1] |= m1
+        self.pressed[l2] |= m2
+        self.run(sec)
+        self.pressed[l1] = 0
+        self.pressed[l2] = 0
+        self.run(sec)
 
     def var(self, name):
         addr = symbols[name]
@@ -151,10 +141,11 @@ class Sim:
         self.m.memory[addr] = value & 0xFF
         self.m.memory[addr + 1] = (value >> 8) & 0xFF
 
-    def var_idx(self, name, idx):
-        addr = symbols[name] + idx * 2
-        value = self.m.memory[addr] | (self.m.memory[addr + 1] << 8)
-        return value - 0x10000 if value & 0x8000 else value
+    def byte(self, name, idx):
+        return self.m.memory[symbols[name] + idx]
+
+    def poke_byte(self, name, idx, value):
+        self.m.memory[symbols[name] + idx] = value & 0xFF
 
     def pixel(self, x, y):
         if SG6:
@@ -217,6 +208,7 @@ def save_images(sim, ppm_path, png):
     return True
 
 
+
 checks = []
 
 
@@ -227,136 +219,241 @@ def check(name, ok, detail=""):
 
 def hold(sim, ch, sec):
     line, mask = KEY_POS[ch]
-    sim.pressed[line] = mask
+    sim.pressed[line] |= mask
     sim.run(sec)
-    sim.pressed[line] = 0
-    sim.run(0.15)
+    sim.pressed[line] &= ~mask
 
 
-def hold_until(sim, ch, cond, timeout=6.0):
-    line, mask = KEY_POS[ch]
-    sim.pressed[line] = mask
+def hold2(sim, ch1, ch2, sec):
+    l1, m1 = KEY_POS[ch1]
+    l2, m2 = KEY_POS[ch2]
+    sim.pressed[l1] |= m1
+    sim.pressed[l2] |= m2
+    sim.run(sec)
+    sim.pressed[l1] &= ~m1
+    sim.pressed[l2] &= ~m2
+
+
+def tap(sim, ch):
+    hold(sim, ch, 0.45)
+    sim.run(0.85)
+
+
+
+
+def wait_state(sim, want, max_sec=90):
     t = 0.0
-    while t < timeout and not cond(sim):
-        sim.run(0.05)
-        t += 0.05
-    sim.pressed[line] = 0
-    sim.run(0.15)
-    return cond(sim)
+    while sim.var("_game_state") != want and t < max_sec:
+        sim.run(0.5)
+        t += 0.5
+    return sim.var("_game_state") == want
 
 
-def wait_until(sim, cond, timeout=8.0):
+def tap_until(sim, ch, want, attempts=6):
+    for _ in range(attempts):
+        if sim.var("_game_state") == want:
+            return True
+        tap(sim, ch)
+        sim.run(0.8)
+    return sim.var("_game_state") == want
+
+
+def wait_var(sim, name, want, max_sec=30):
     t = 0.0
-    while t < timeout and not cond(sim):
-        sim.run(0.1)
-        t += 0.1
-    return cond(sim)
-
-
-def poke_idx(sim, name, idx, value):
-    addr = symbols[name] + idx * 2
-    sim.m.memory[addr] = value & 0xFF
-    sim.m.memory[addr + 1] = (value >> 8) & 0xFF
+    while sim.var(name) < want and t < max_sec:
+        sim.run(0.5)
+        t += 0.5
+    return sim.var(name) >= want
 
 
 
-# BSS abaixo de $4000 (limite 16 KB)
-check("BSS abaixo de $4000", symbols["__BSS_END_head"] < 0x4000,
-      hex(symbols["__BSS_END_head"]))
+def hop_tap(sim, ch):
+    hold(sim, ch, 0.4)
+    sim.run(0.5)
 
-sim = Sim()
-sim.run(3.0)
-check("porta de video", sim.video_mode == EXPECT_PORT,
-      hex(sim.video_mode or 0))
-check("titulo 9 camadas min 511", sim.var("_game_state") == 0
-      and sim.var("_layers") == 9 and sim.var("_min_moves") == 511
-      and sum(1 for c in sim.colors() if c > 50) >= 2,
-      str(sim.colors()))
-save_images(sim, PPM, PREVIEW_TITLE)
-sim.press("H"); sim.run(2.0)
-check("ajuda abre", sim.var("_game_state") == 2)
-sim.press("M"); sim.run(2.0)
-check("ajuda volta ao titulo", sim.var("_game_state") == 0)
 
-# partida curta de 3 camadas (adaptacao declarada)
-sim.press("3"); sim.run(1.0)
-check("escolhe 3 camadas", sim.var("_layers") == 3)
-sim.press("M"); sim.run(2.0)
-check("inicio 3 em A min 7", sim.var("_game_state") == 1
-      and sim.var("_min_moves") == 7 and sim.var("_moves") == 0
-      and sim.var_idx("_stack_h",0) == 3
-      and sim.var_idx("_stack_h",1) == 0
-      and sim.var("_control_joystick_mode") == 0)
-save_images(sim, PPM, PREVIEW)
+def arr(sim, name, i):
+    addr = symbols[name] + i * 2
+    value = sim.m.memory[addr] | (sim.m.memory[addr + 1] << 8)
+    return value - 0x10000 if value & 0x8000 else value
 
-sim.press("B"); sim.run(1.0)
-check("base vazia recusada", sim.var("_illegal") == 1
-      and sim.var("_selected") == -1 and sim.var("_moves") == 0)
-sim.press("A"); sim.run(1.0)
-check("A ergue camada 1", sim.var("_selected") == 0)
-sim.press("B"); sim.run(1.0)
-check("move 1 A-B", sim.var("_moves") == 1
-      and sim.var_idx("_disk_pad",1) == 1
-      and sim.var("_selected") == -1)
-check("movimentos espelhados", sim.m.memory[0x0123] == 1)
-sim.press("A"); sim.run(1.0)
-sim.press("B"); sim.run(1.0)
-check("maior sobre menor recusado", sim.var("_illegal") == 2
-      and sim.var("_moves") == 1 and sim.var("_selected") == 0)
-sim.press("C"); sim.run(1.0)
-check("move 2 A-C", sim.var("_moves") == 2
-      and sim.var_idx("_disk_pad",2) == 2)
-sim.press("U"); sim.run(1.0)
-check("U desfaz", sim.var("_moves") == 1 and sim.var("_undos") == 1
-      and sim.var_idx("_disk_pad",2) == 0)
-sim.press("A", sec=0.5); sim.press("C", sec=0.5)
-check("refaz A-C", sim.var("_moves") == 2)
-# solucao otima restante: B-C A-B C-A C-B A-B
-for a,b in [("B","C"),("A","B"),("C","A"),("C","B"),("A","B")]:
-    sim.press(a, sec=0.5); sim.press(b, sec=0.5)
-sim.run(2.0)
-check("vitoria perfeita em B", sim.var("_game_state") == 3
-      and sim.var("_moves") == 7 and sim.var("_wins") == 1
-      and sim.var("_best_excess") == 0
-      and sim.var_idx("_stack_h",1) == 3,
-      "mov=%d estado=%d" % (sim.var("_moves"), sim.var("_game_state")))
-sim.press("M"); sim.run(2.0)
-check("vitoria volta ao titulo", sim.var("_game_state") == 0)
 
-# fiel: 9 camadas, movimento e recomeco
-sim.press("8"); sim.run(1.0)
-sim.press("P", sec=0.5); sim.run(0.5)
-check("volta a 9 camadas", sim.var("_layers") == 9)
-sim.press("M"); sim.run(2.0)
-check("inicio fiel 9 em A", sim.var("_min_moves") == 511
-      and sim.var_idx("_stack_h",0) == 9)
-sim.press("A", sec=0.5); sim.press("B", sec=0.5)
-check("move camada 1 das 9", sim.var("_moves") == 1
-      and sim.var_idx("_disk_pad",1) == 1)
-sim.press("R", sec=0.5); sim.run(1.0)
-check("R recomeca", sim.var("_moves") == 0
-      and sim.var_idx("_stack_h",0) == 9
-      and sim.var_idx("_disk_pad",1) == 0)
-check("sem violacao de direcao do AY", sim.direction_violations == 0)
+def heights(sim):
+    return tuple(arr(sim, "_peg_height", i) for i in range(3))
 
-# joystick: fogo comeca (9 camadas), cursor e movimento
-sim = Sim()
-sim.run(3.0)
-sim.press("9", sec=0.5); sim.run(2.0)
-check("inicio por fogo 9 camadas", sim.var("_game_state") == 1
-      and sim.var("_control_joystick_mode") == 1
-      and sim.var("_layers") == 9)
-sim.press("1", sec=0.5); sim.run(1.0)          # joystick direita
-check("cursor para B", sim.var("_cursor_pad") == 1)
-sim.press("Y", sec=0.5); sim.run(1.0)          # joystick esquerda
-check("cursor para A", sim.var("_cursor_pad") == 0)
-sim.press("9", sec=0.5); sim.run(1.0)          # fogo ergue
-check("fogo ergue de A", sim.var("_selected") == 0)
-sim.press("1", sec=0.5); sim.run(1.0)
-sim.press("9", sec=0.5); sim.run(1.0)          # fogo solta em B
-check("fogo move A-B", sim.var("_moves") == 1
-      and sim.var_idx("_disk_pad",1) == 1)
-check("joystick sem violacao do AY", sim.direction_violations == 0)
 
-print("SMOKE %s: %d/%d verificacoes" % (BIN, sum(checks), len(checks)))
-sys.exit(0 if all(checks) else 1)
+def joy_choose(sim, peg):
+    for _ in range(6):
+        cur = sim.var("_cursor_peg")
+        if cur == peg:
+            break
+        tap(sim, "1" if cur < peg else "Y")
+    tap(sim, "9")
+    sim.run(0.6)
+
+
+def main():
+    sim = Sim()
+    sim.run(3.0)
+    check("titulo", sim.var("_game_state") == 0
+          and sim.var("_skill_mode") == 9,
+          "estado=%d pecas=%d" % (sim.var("_game_state"),
+                                  sim.var("_skill_mode")))
+    check("porta de video", sim.video_mode == EXPECT_PORT,
+          "porta=$%02X esperado=$%02X"
+          % (sim.video_mode or 0, EXPECT_PORT))
+    cols = sim.colors()
+    check("cores do titulo",
+          sum(1 for c in cols if c > 50) >= (2 if MONO else 3),
+          str(cols))
+    save_images(sim, PPM.replace(".ppm", "-title.ppm"),
+                PREVIEW_TITLE)
+    tap(sim, "A"); sim.run(0.6); s3 = sim.var("_skill_mode")
+    tap(sim, "A"); sim.run(0.6); s4 = sim.var("_skill_mode")
+    for _ in range(6):
+        tap(sim, "A"); sim.run(0.4)
+    check("A gira pecas 9-3-4-...-3",
+          s3 == 3 and s4 == 4 and sim.var("_skill_mode") == 3,
+          "%d %d %d" % (s3, s4, sim.var("_skill_mode")))
+    tap(sim, "2"); sim.run(0.6); p2 = sim.var("_players_mode")
+    tap(sim, "2"); sim.run(0.6)
+    check("2 alterna jogadores 1-2-1",
+          p2 == 2 and sim.var("_players_mode") == 1,
+          "%d %d" % (p2, sim.var("_players_mode")))
+    tap(sim, "H"); sim.run(2.0)
+    check("ajuda", sim.var("_game_state") == 1)
+    tap(sim, "M"); sim.run(1.5)
+    check("volta ao titulo", sim.var("_game_state") == 0)
+    tap(sim, "M"); sim.run(1.0)
+    check("inicio pelo teclado 3 pecas",
+          sim.var("_game_state") == 2
+          and sim.var("_control_joystick_mode") == 0
+          and sim.var("_discs_no") == 3
+          and sim.var("_par_no") == 7
+          and heights(sim) == (3, 0, 0)
+          and sim.var("_moves_no") == 0,
+          "alturas=%s par=%d" % (heights(sim),
+                                 sim.var("_par_no")))
+    tap(sim, "B"); sim.run(0.6)
+    check("pino vazio recusado",
+          sim.var("_bad_no") >= 1
+          and sim.var("_held_disc") == 0
+          and heights(sim) == (3, 0, 0))
+    tap(sim, "A"); sim.run(0.5); tap(sim, "B"); sim.run(0.5)
+    tap(sim, "A"); sim.run(0.5)
+    held = sim.var("_held_disc")
+    tap(sim, "B"); sim.run(0.5)
+    check("maior sobre menor recusado",
+          held == 2 and sim.var("_held_disc") == 2
+          and sim.var("_moves_no") == 1
+          and heights(sim) == (1, 1, 0),
+          "segurada=%d alturas=%s" % (held, heights(sim)))
+    tap(sim, "C"); sim.run(0.5)
+    check("solta no C", heights(sim) == (1, 1, 1)
+          and sim.var("_moves_no") == 2)
+    tap(sim, "U"); sim.run(0.6)
+    check("U desfaz ultimo",
+          heights(sim) == (2, 1, 0)
+          and sim.var("_moves_no") == 1
+          and sim.var("_undo_no") == 1,
+          "alturas=%s" % (heights(sim),))
+    tap(sim, "R"); sim.run(0.8)
+    check("R reinicia", heights(sim) == (3, 0, 0)
+          and sim.var("_moves_no") == 0)
+    hop_tap(sim, "P"); cur_r = sim.var("_cursor_peg")
+    hop_tap(sim, "O"); cur_l = sim.var("_cursor_peg")
+    check("cursor P direita O esquerda",
+          cur_r == 1 and cur_l == 0,
+          "cursor %d -> %d" % (cur_r, cur_l))
+    hop_tap(sim, "M"); sim.run(0.5)
+    hop_tap(sim, "P"); hop_tap(sim, "M"); sim.run(0.6)
+    check("M pega e solta A-B",
+          heights(sim) == (2, 1, 0)
+          and sim.var("_moves_no") == 1)
+    for pair in ("AC", "BC"):
+        for ch in pair:
+            tap(sim, ch); sim.run(0.4)
+    sim.run(1.0)
+    save_images(sim, PPM, PREVIEW)
+    cols = sim.colors()
+    check("cores do jogo",
+          sum(1 for c in cols if c > 50) >= (2 if MONO else 3),
+          str(cols))
+    for pair in ("AB", "CA", "CB", "AB"):
+        for ch in pair:
+            tap(sim, ch); sim.run(0.4)
+    sim.run(1.5)
+    check("solucao 3 pecas em 7 movimentos",
+          sim.var("_game_state") == 5
+          and sim.var("_moves_no") == 7
+          and heights(sim) == (0, 3, 0)
+          and sim.var("_wins_no") == 1
+          and sim.var("_score") >= 100,
+          "mov=%d alturas=%s pts=%d"
+          % (sim.var("_moves_no"), heights(sim),
+             sim.var("_score")))
+    tap(sim, "M"); sim.run(1.0)
+    check("M continua com 4 pecas",
+          sim.var("_game_state") == 2
+          and sim.var("_discs_no") == 4
+          and sim.var("_par_no") == 15
+          and heights(sim) == (4, 0, 0))
+    tap(sim, "T"); sim.run(1.0)
+    check("T volta ao titulo", sim.var("_game_state") == 0)
+    check("sem violacao de direcao AY",
+          sim.direction_violations == 0,
+          str(sim.direction_violations))
+
+    # joystick: fogo comeca/pega/solta, Y/1 cursor,
+    # I desfaz, Q desce = reinicia (Q=baixo)
+    sim = Sim(); sim.run(3.0)
+    tap(sim, "A"); sim.run(0.5)
+    tap(sim, "9"); sim.run(1.0)
+    check("inicio pelo fogo do joystick",
+          sim.var("_game_state") == 2
+          and sim.var("_control_joystick_mode") == 1
+          and sim.var("_discs_no") == 3
+          and heights(sim) == (3, 0, 0))
+    hop_tap(sim, "1"); cur_r = sim.var("_cursor_peg")
+    hop_tap(sim, "Y"); cur_l = sim.var("_cursor_peg")
+    check("joystick direita (1) e esquerda (Y)",
+          cur_r == 1 and cur_l == 0,
+          "cursor %d -> %d" % (cur_r, cur_l))
+    joy_choose(sim, 0); joy_choose(sim, 1)
+    check("fogo pega e solta A-B",
+          heights(sim) == (2, 1, 0)
+          and sim.var("_moves_no") == 1)
+    hop_tap(sim, "I"); sim.run(0.6)
+    check("joystick sobe (I) desfaz",
+          heights(sim) == (3, 0, 0)
+          and sim.var("_moves_no") == 0
+          and sim.var("_undo_no") == 1)
+    joy_choose(sim, 0); joy_choose(sim, 1)
+    hop_tap(sim, "Q"); sim.run(0.8)
+    check("joystick desce (Q=baixo) reinicia",
+          heights(sim) == (3, 0, 0)
+          and sim.var("_moves_no") == 0)
+    for a, b in ((0, 1), (0, 2), (1, 2), (0, 1),
+                 (2, 0), (2, 1), (0, 1)):
+        joy_choose(sim, a); joy_choose(sim, b)
+    sim.run(1.5)
+    check("solucao pelo joystick (Q=baixo)",
+          sim.var("_game_state") == 5
+          and sim.var("_moves_no") == 7
+          and heights(sim) == (0, 3, 0)
+          and sim.var("_score") >= 100,
+          "mov=%d alturas=%s pts=%d"
+          % (sim.var("_moves_no"), heights(sim),
+             sim.var("_score")))
+    check("joystick sem violacao AY",
+          sim.direction_violations == 0)
+    tap(sim, "T"); sim.run(1.0)
+    check("T volta ao titulo", sim.var("_game_state") == 0,
+          "estado=%d" % sim.var("_game_state"))
+    print("SMOKE TEST: %d/%d verificacoes"
+          % (sum(checks), len(checks)))
+    return 0 if all(checks) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
