@@ -1,0 +1,38 @@
+#!/bin/sh
+# Recompila o block-stop ZX81 MC-1000 nas tres variantes
+# (colorida CG6, monocromatica fiel RG6/HGR -DMONO e
+# semigrafica de blocos SG6 -DSG6), cada uma com a fita
+# principal (TLOAD/gaming) e a alternativa (BASIC LOAD+RUN).
+# Usa o z88dk local do projeto do Freeway se existir, senao o do PATH.
+# Confere BSS < $4000 (limite 16 KB) nos seis builds.
+set -e
+cd "$(dirname "$0")"
+if [ -x "$HOME/workspace/projects/freeway-mc1000/tools/z88dk/bin/zcc" ]; then
+    Z88DK_HOME="$HOME/workspace/projects/freeway-mc1000/tools/z88dk"
+    PATH="$Z88DK_HOME/bin:$PATH"
+    ZCCCFG="$Z88DK_HOME/lib/config"
+    export Z88DK_HOME PATH ZCCCFG
+fi
+build_one() {
+    out="$1"; shift
+    zcc +mc1000 "$@" -create-app -m -O3 -Cz--audio -Cz--fast -o "$out" src/block-stop.c
+    cp "$out" "$out.bin"
+    bss=$(grep -E '^__BSS_END_head' "$out.map" | sed -E 's/.*\$([0-9A-Fa-f]+).*/\1/')
+    echo "$out.bin $(wc -c < "$out.bin") bytes BSS_END=\$$bss"
+    python3 -c "import sys; sys.exit(0 if int('$bss',16) < 0x4000 else 1)" || {
+        echo "ERRO: BSS de $out >= \$4000"; exit 1; }
+}
+build_one block-stop -subtype=gaming
+build_one block-stop-basic
+build_one block-stop-mono -subtype=gaming -DMONO
+build_one block-stop-mono-basic -DMONO
+build_one block-stop-sg6 -subtype=gaming -DSG6
+build_one block-stop-sg6-basic -DSG6
+ls -lh block-stop.bin block-stop.cas block-stop.wav \
+       block-stop-basic.bin block-stop-basic.cas block-stop-basic.wav \
+       block-stop-mono.bin block-stop-mono.cas block-stop-mono.wav \
+       block-stop-mono-basic.bin block-stop-mono-basic.cas \
+       block-stop-mono-basic.wav \
+       block-stop-sg6.bin block-stop-sg6.cas block-stop-sg6.wav \
+       block-stop-sg6-basic.bin block-stop-sg6-basic.cas \
+       block-stop-sg6-basic.wav
