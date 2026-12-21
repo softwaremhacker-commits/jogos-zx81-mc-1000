@@ -1,4 +1,4 @@
-# ZX 81 - MC 1000
+# Jogos ZX81 - MC 1000
 
 Os clássicos do Sinclair ZX81, refeitos para o CCE MC-1000. Cada jogo foi
 recriado do zero a partir das descrições públicas do original — as regras,
