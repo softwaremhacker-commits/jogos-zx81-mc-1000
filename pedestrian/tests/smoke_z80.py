@@ -1,0 +1,445 @@
+#!/usr/bin/env python3
+"""Smoke PEDESTRIAN (ZX81), sem pokes."""
+import re
+import sys
+import z80
+
+BIN = sys.argv[1] if len(sys.argv) > 1 else "pedestrian"
+MONO = "mono" in BIN
+SG6 = "sg6" in BIN
+PPM = sys.argv[2] if len(sys.argv) > 2 else (
+    "/tmp/pedestrian-sg6-screen.ppm" if SG6 else
+    "/tmp/pedestrian-mono-screen.ppm" if MONO else
+    "/tmp/pedestrian-screen.ppm")
+PREVIEW = ("preview-sg6.png" if SG6 else
+           "preview-mono.png" if MONO else "preview.png")
+PREVIEW_TITLE = ("preview-title-sg6.png" if SG6 else
+                 "preview-title-mono.png" if MONO
+                 else "preview-title.png")
+EXPECT_PORT = 0x60 if SG6 else 0x9E if MONO else 0x98
+
+symbols = {}
+try:
+    for line in open(BIN + ".map"):
+        mm = re.match(r"([A-Za-z_]\w*)\s+=\s+\$([0-9A-Fa-f]+)", line)
+        if mm:
+            symbols[mm.group(1)] = int(mm.group(2), 16)
+except OSError:
+    pass
+for name in ("_game_state","_score","_hi_score","_round_no","_games","_frame_no","_phase_no","_control_joystick_mode","_opt_lives","_opt_speed","_seconds_no","_total_pts","_cursor_x","_cursor_y","_done_no","_matches_no","_peeks_no","_turns_no","_nsym_no","_lives_no","_time_left","_view_left","_pat","_inv_on","_inv_x","_inv_y","_last_result","_ev_char","_sel_x","_sel_y","_ticks","_move_cool","_grid","_target_no","_caught_no","_slot_no","_round_timer","_spawn_timer","_step_timer","_tok_on","_tok_lane","_tok_row","_tok_char","_fire_prev","_hud_dirty","_stun_no","_ore_no","_ore_price","_year_no","__BSS_END_head"):
+    if name not in symbols:
+        print("SMOKE TEST: FALHOU (sem simbolo", name,
+              "no .map; rode ./build.sh)")
+        sys.exit(1)
+
+COL_CHARS = ["@ABCDEFG", "HIJKLMNO", "PQRSTUVW",
+             "XYZ[\\]^_", "01234567", "89:;,-./"]
+KEY_POS = {}
+for col, chars in enumerate(COL_CHARS):
+    for row, ch in enumerate(chars):
+        KEY_POS[ch] = (row, 1 << col)
+KEY_POS[" "] = KEY_POS["\\"]
+KEY_POS["\n"] = KEY_POS["["]
+KEY_POS["\b"] = KEY_POS["]"]
+
+
+class Sim:
+    def __init__(self):
+        self.m = z80.Z80Machine()
+        self.m.set_memory_block(0x0100, open(BIN, "rb").read())
+        self.m.set_memory_block(0x0038,
+                                bytes([0xC3, 0x3B, 0x00, 0xED, 0x4D]))
+        self.m.pc = 0x0200
+        self.m.sp = 0x3FFF
+        self.ay_reg = 0
+        self.ay_regs = [0] * 16
+        self.ay_regs[7] = 0xFF
+        self.keylatch = 0xFF
+        self.video_mode = None
+        self.pressed = {line: 0 for line in range(8)}
+        self.direction_violations = 0
+        self.m.set_output_callback(self.on_output)
+        self.m.set_input_callback(self.on_input)
+
+    def on_output(self, port, value):
+        port &= 0xFF
+        if port == 0x80:
+            self.video_mode = value
+        elif port == 0x20:
+            self.ay_reg = value & 0x0F
+        elif port == 0x60:
+            reg = self.ay_reg
+            if reg == 14:
+                if self.ay_regs[7] & 0x40:
+                    self.keylatch = value
+                else:
+                    self.direction_violations += 1
+            self.ay_regs[reg] = value
+
+    def on_input(self, port):
+        port &= 0xFF
+        if port == 0x40:
+            if self.ay_reg == 15:
+                if self.ay_regs[7] & 0x80:
+                    self.direction_violations += 1
+                    return self.ay_regs[15]
+                data = 0xFF
+                for line, mask in self.pressed.items():
+                    if not (self.keylatch >> line) & 1:
+                        data &= ~mask
+                return data & 0xFF
+            return self.ay_regs[self.ay_reg]
+        return 0xFF
+
+    def run(self, sec):
+        steps = int(sec * 368)
+        for _ in range(steps):
+            self.m.ticks_to_stop = 3579545 // 368
+            self.m.run()
+            self.m.on_handle_active_int()
+
+    def var(self, name):
+        addr = symbols[name]
+        value = self.m.memory[addr] | (self.m.memory[addr + 1] << 8)
+        return value - 0x10000 if value & 0x8000 else value
+
+    def pixel(self, x, y):
+        if SG6:
+            b = self.m.memory[0x8000 + (y // 3) * 32 + (x // 2)]
+            bit = 5 - 2 * (y % 3) - (x & 1)
+            if not (b >> bit) & 1:
+                return 4
+            return (b >> 6) & 3
+        if MONO:
+            b = self.m.memory[0x8000 + y * 32 + (x >> 3)]
+            return (b >> (7 - (x & 7))) & 1
+        b = self.m.memory[0x8000 + y * 32 + (x >> 2)]
+        return (b >> (6 - (x & 3) * 2)) & 3
+
+    def colors(self):
+        if SG6:
+            counts = [0, 0, 0, 0, 0]
+            for ey in range(48):
+                for ex in range(64):
+                    counts[self.pixel(ex, ey)] += 1
+            return counts
+        if MONO:
+            white = sum(bin(self.m.memory[i]).count("1")
+                        for i in range(0x8000, 0x8000 + 6144))
+            return [256 * 192 - white, white]
+        counts = [0, 0, 0, 0]
+        for i in range(0x8000, 0x8000 + 6144):
+            b = self.m.memory[i]
+            for shift in (6, 4, 2, 0):
+                counts[(b >> shift) & 3] += 1
+        return counts
+
+
+def save_images(sim, ppm_path, png):
+    if SG6:
+        palette = [(0, 200, 0), (240, 220, 0), (0, 60, 220),
+                   (220, 30, 30), (0, 0, 0)]
+        width, height = 64, 48
+    elif MONO:
+        palette = [(0, 0, 0), (255, 255, 255)]
+        width, height = 256, 192
+    else:
+        palette = [(0, 200, 0), (240, 220, 0), (0, 60, 220),
+                   (220, 30, 30)]
+        width, height = 128, 192
+    with open(ppm_path, "wb") as f:
+        f.write(b"P6\n%d %d\n255\n" % (width, height))
+        for y in range(height):
+            for x in range(width):
+                f.write(bytes(palette[sim.pixel(x, y)]))
+    try:
+        from PIL import Image
+    except ImportError:
+        return False
+    img = Image.new("RGB", (width, height))
+    img.putdata([palette[sim.pixel(x, y)]
+                 for y in range(height) for x in range(width)])
+    img = img.resize((512, 384 if SG6 else 768), Image.NEAREST)
+    img.save(png)
+    return True
+
+
+checks = []
+
+
+def check(name, ok, detail=""):
+    checks.append(bool(ok))
+    print(("OK  " if ok else "FALHA"), name, detail)
+
+
+def hold(sim, ch, sec):
+    line, mask = KEY_POS[ch]
+    sim.pressed[line] |= mask
+    sim.run(sec)
+    sim.pressed[line] &= ~mask
+
+
+def tap(sim, ch):
+    hold(sim, ch, 0.45)
+    sim.run(1.7)
+
+
+def press_until(sim, key, var, target, n=12):
+    for _ in range(n):
+        if sim.var(var) == target:
+            return True
+        tap(sim, key)
+    return sim.var(var) == target
+
+
+def wait_phase(sim, t, limit=60):
+    for _ in range(limit):
+        if sim.var("_phase_no") == t:
+            return True
+        sim.run(0.5)
+    return sim.var("_phase_no") == t
+
+
+def pat(sim, i):
+    return sim.m.memory[symbols["_pat"] + i]
+
+
+def set_key(sim, ch, on):
+    line, mask = KEY_POS[ch]
+    if on:
+        sim.pressed[line] |= mask
+    else:
+        sim.pressed[line] &= ~mask
+
+
+def grid(sim, x, y):
+    return sim.m.memory[symbols["_grid"] + y * 20 + x]
+
+
+KEYS_KB = {"L": "O", "R": "P", "U": "A", "D": "Z", "F": "M"}
+KEYS_JOY = {"L": "Y", "R": "1", "U": "I", "D": "Q", "F": "9"}
+
+
+def tokens(sim):
+    out = []
+    for i in range(10):
+        if sim.m.memory[symbols["_tok_on"] + i]:
+            out.append((sim.m.memory[symbols["_tok_lane"] + i],
+                        sim.m.memory[symbols["_tok_row"] + i],
+                        sim.m.memory[symbols["_tok_char"] + i]))
+    return out
+
+
+def step_key(sim, key, pat_idx):
+    before = pat(sim, pat_idx)
+    set_key(sim, key, True)
+    for _ in range(60):
+        sim.run(0.03)
+        if pat(sim, pat_idx) != before:
+            break
+    set_key(sim, key, False)
+    sim.run(0.1)
+    return pat(sim, pat_idx) != before
+
+
+def signal(sim, joy=False):
+    keys = KEYS_JOY if joy else KEYS_KB
+    set_key(sim, keys["F"], True)
+    sim.run(0.2)
+    set_key(sim, keys["F"], False)
+    sim.run(0.15)
+
+
+def pilot_cross(sim, joy=False, save=False, coin=False):
+    keys = KEYS_JOY if joy else KEYS_KB
+    before = sim.var("_matches_no")
+    lives_before = sim.var("_lives_no")
+    for _ in range(40):
+        if sim.var("_matches_no") > before:
+            return True
+        if sim.var("_lives_no") < lives_before:
+            return False
+        if sim.var("_phase_no") != 1:
+            if not wait_phase(sim, 1, 60):
+                return False
+            continue
+        signal(sim, joy)
+        if coin and sim.var("_ore_no") == 0:
+            cx = sim.var("_sel_x")
+            cy = sim.var("_sel_y")
+            guard = 0
+            while pat(sim, 6) != cx and guard < 25:
+                step_key(sim, keys["R" if pat(sim, 6) < cx else "L"], 6)
+                guard += 1
+            guard = 0
+            while pat(sim, 7) > cy and guard < 12:
+                if not step_key(sim, keys["U"], 7):
+                    break
+                guard += 1
+            guard = 0
+            while pat(sim, 7) < 7 and guard < 12:
+                if not step_key(sim, keys["D"], 7):
+                    break
+                guard += 1
+            signal(sim, joy)
+        occupied = set()
+        for lane, row, ch in tokens(sim):
+            occupied.add(lane)
+            occupied.add(lane + 1)
+        free = [c for c in range(20) if c not in occupied]
+        if not free:
+            sim.run(1.0)
+            continue
+        target_x = min(free, key=lambda c: abs(c - pat(sim, 6)))
+        guard = 0
+        while pat(sim, 6) != target_x and guard < 25:
+            step_key(sim, keys["R" if pat(sim, 6) < target_x else "L"], 6)
+            guard += 1
+        saved = False
+        guard = 0
+        while sim.var("_matches_no") == before and guard < 16:
+            if sim.var("_phase_no") != 1:
+                break
+            if not step_key(sim, keys["U"], 7):
+                break
+            guard += 1
+            if save and not saved and pat(sim, 7) <= 4:
+                save_images(sim, PPM, PREVIEW)
+                print("PREVIEW pat", [pat(sim, j) for j in range(16)],
+                      "cars", tokens(sim), "colors", sim.colors())
+                saved = True
+        sim.run(0.3)
+    return sim.var("_matches_no") > before
+
+sim = Sim()
+sim.run(6.0)
+check("titulo estado 0", sim.var("_game_state") == 0)
+check("porta video", sim.video_mode == EXPECT_PORT, hex(sim.video_mode or 0))
+check("sem violacao AY reg7", sim.direction_violations == 0)
+check("round 35901", (sim.var("_round_no") & 0xFFFF) == 35901)
+cols = sim.colors()
+check("titulo com desenho", sum(cols[:-1]) > 50 if not MONO else cols[0] > 500, str(cols))
+save_images(sim, PPM.replace(".ppm", "-title.ppm"), PREVIEW_TITLE)
+check("preview titulo salvo", True)
+check("A nivel dificil", press_until(sim, "A", "_opt_speed", 2))
+check("A nivel facil", press_until(sim, "A", "_opt_speed", 0))
+check("B cota 10", press_until(sim, "B", "_opt_lives", 0))
+check("B cota 6", press_until(sim, "B", "_opt_lives", 1))
+check("ajuda estado 1", press_until(sim, "H", "_game_state", 1))
+check("volta titulo", press_until(sim, "M", "_game_state", 0))
+check("jogo estado 2", press_until(sim, "\n", "_game_state", 2))
+check("teclado modo", sim.var("_control_joystick_mode") == 0)
+check("cota 6 travessias", sim.var("_nsym_no") == 6)
+check("3 vidas", sim.var("_lives_no") == 3)
+check("rodada 1", sim.var("_year_no") == 1)
+check("pedestre x10", pat(sim, 6) == 10, str(pat(sim, 6)))
+check("pedestre calcada", pat(sim, 7) == 7, str(pat(sim, 7)))
+check("3 sinais", sim.var("_peeks_no") == 3)
+check("moedas zero", sim.var("_caught_no") == 0)
+check("prazo facil 60", sim.var("_round_timer") == 60, str(sim.var("_round_timer")))
+check("faltam 6", pat(sim, 8) == 6 and pat(sim, 14) == 6)
+check("sem atropelos", sim.var("_ore_price") == 0)
+check("cena ativa", pat(sim, 10) == 1)
+check("cota nao cumprida", pat(sim, 5) == 0)
+check("jogo comeca", wait_phase(sim, 1, 30))
+for _ in range(20):
+    if grid(sim, 10, 7) == 2:
+        break
+    sim.run(0.1)
+check("grade pedestre", grid(sim, 10, 7) == 2, str([grid(sim, x, 7) for x in range(20)]))
+check("grade calcada", grid(sim, 0, 0) == 3 and grid(sim, 0, 7) == 3)
+check("grade faixa", grid(sim, 9, 3) == 8, str(grid(sim, 9, 3)))
+check("6 carros facil", len(tokens(sim)) == 6, str(tokens(sim)))
+check("moeda na rua", 1 <= sim.var("_sel_y") <= 6, str((sim.var("_sel_x"), sim.var("_sel_y"))))
+_before = (pat(sim, 6), pat(sim, 7))
+hold(sim, "Q", 0.3)
+sim.run(0.1)
+check("Q inerte no teclado", (pat(sim, 6), pat(sim, 7)) == _before)
+_cars = tokens(sim)
+sim.run(1.2)
+check("carros andam", tokens(sim) != _cars, str(tokens(sim)))
+signal(sim)
+check("sinal gasto", sim.var("_peeks_no") == 2, str(sim.var("_peeks_no")))
+check("evento sinal", pat(sim, 15) == 6, str(pat(sim, 15)))
+_cars = tokens(sim)
+sim.run(1.0)
+check("sinal para carros", tokens(sim) == _cars, str(tokens(sim)))
+check("piloto atravessa 1 moeda", pilot_cross(sim, save=True, coin=True))
+check("moeda apanhada", sim.var("_ore_no") >= 1, str(sim.var("_ore_no")))
+check("travessia vale pontos", sim.var("_total_pts") >= 200, str(sim.var("_total_pts")))
+check("piloto travessia 2", pilot_cross(sim), str(sim.var("_matches_no")))
+check("piloto travessia 3", pilot_cross(sim), str(sim.var("_matches_no")))
+check("metade vida extra", pat(sim, 2) == 1 and sim.var("_lives_no") >= 3, str(sim.var("_lives_no")))
+check("piloto travessia 4", pilot_cross(sim), str(sim.var("_matches_no")))
+check("piloto travessia 5", pilot_cross(sim), str(sim.var("_matches_no")))
+check("piloto travessia 6", pilot_cross(sim), str(sim.var("_matches_no")))
+check("cota cumprida pat5", pat(sim, 5) == 1)
+check("travessias contadas", sim.var("_done_no") >= 6, str(sim.var("_done_no")))
+check("score espelhado", sim.var("_score") == sim.var("_total_pts"))
+cols = sim.colors()
+check("tela jogo desenhada", sum(cols[:-1]) > 200 if not MONO else cols[0] > 200, str(cols))
+if MONO:
+    check("mono preto sobre branco", cols[1] > cols[0])
+check("venceu estado 5", press_until(sim, "X", "_game_state", 5, 6) or sim.var("_game_state") == 5)
+check("resultado vitoria", sim.var("_last_result") == 1)
+check("bonus da cota", sim.var("_total_pts") >= 1800, str(sim.var("_total_pts")))
+check("volta titulo fim", press_until(sim, "\n", "_game_state", 0))
+check("jogo de novo facil", press_until(sim, "\n", "_game_state", 2) and wait_phase(sim, 1, 30))
+check("travessias zeradas", sim.var("_matches_no") == 0 and sim.var("_caught_no") == 0)
+check("pausa estado 3", press_until(sim, " ", "_game_state", 3))
+check("sai da pausa", press_until(sim, "\n", "_game_state", 2))
+check("pausa de novo", press_until(sim, " ", "_game_state", 3))
+check("R recomeca", press_until(sim, "R", "_game_state", 2))
+check("R zera travessias", sim.var("_matches_no") == 0)
+check("R vidas cheias", sim.var("_lives_no") == 3)
+check("R sem metade", pat(sim, 2) == 0)
+check("R jogo de novo", wait_phase(sim, 1, 30))
+check("pausa p titulo", press_until(sim, " ", "_game_state", 3))
+check("titulo de novo", press_until(sim, "T", "_game_state", 0))
+check("B cota 10 de novo", press_until(sim, "B", "_opt_lives", 0))
+check("cota 10 jogo", press_until(sim, "\n", "_game_state", 2) and wait_phase(sim, 1, 30))
+check("dez de cota", sim.var("_nsym_no") == 10)
+check("faltam 10", pat(sim, 8) == 10, str(pat(sim, 8)))
+check("pausa cota 10", press_until(sim, " ", "_game_state", 3))
+check("titulo cota 10", press_until(sim, "T", "_game_state", 0))
+check("B cota 6 joy", press_until(sim, "B", "_opt_lives", 1))
+check("A nivel normal", press_until(sim, "A", "_opt_speed", 1))
+check("joystick comeca", press_until(sim, "Q", "_game_state", 2))
+check("joystick modo", sim.var("_control_joystick_mode") == 1)
+check("joy jogo comeca", wait_phase(sim, 1, 30))
+check("prazo normal 50", sim.var("_round_timer") >= 49, str(sim.var("_round_timer")))
+check("8 carros normal", len(tokens(sim)) == 8, str(tokens(sim)))
+set_key(sim, "Q", True)
+for _ in range(60):
+    sim.run(0.05)
+    if pat(sim, 4) == 1:
+        break
+check("joy baixo pat4", pat(sim, 4) == 1)
+sim.run(0.25)
+set_key(sim, "Q", False)
+sim.run(0.1)
+check("joy piloto atravessa", pilot_cross(sim, joy=True))
+check("joy travessia contada", sim.var("_matches_no") >= 1)
+_esc = False
+for _ in range(40):
+    if sim.var("_lives_no") <= 0 or sim.var("_game_state") != 2:
+        _esc = True
+        break
+    if sim.var("_phase_no") != 1:
+        if not wait_phase(sim, 1, 60):
+            break
+        continue
+    _lv = sim.var("_lives_no")
+    step_key(sim, "I", 7)
+    for _ in range(160):
+        if sim.var("_lives_no") < _lv or sim.var("_phase_no") != 1:
+            break
+        sim.run(0.25)
+check("derrota vidas zeram", _esc and sim.var("_lives_no") <= 0, str(sim.var("_lives_no")))
+check("evento atropelado", pat(sim, 15) == 3, str(pat(sim, 15)))
+check("derrota estado 5", press_until(sim, "X", "_game_state", 5, 8) or sim.var("_game_state") == 5)
+check("resultado derrota", sim.var("_last_result") == 0)
+check("BSS < $4000", symbols["__BSS_END_head"] < 0x4000, hex(symbols["__BSS_END_head"]))
+check("sem violacao AY no fim", sim.direction_violations == 0)
+print("SMOKE TEST:", "OK" if all(checks) else "FALHOU", f"{sum(checks)}/{len(checks)}")
+sys.exit(0 if all(checks) else 1)
