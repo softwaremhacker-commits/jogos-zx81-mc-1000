@@ -1,0 +1,152 @@
+# Opcode 70: LD (HL),B — ZX81 → CCE MC-1000
+
+Preparado por Marcelo Coelho Silva.
+
+Sequência 596 da frente ZX 81 - MC 1000. Quiz de
+4 cartões sobre o opcode 70 (LD (HL),B): escolha o cartão
+certo antes de o tempo acabar.
+
+## Origem e troca declarada
+
+O cogitado reservado da sequência era
+**“Starmen Apprentice Rat”**. Não foi localizada edição
+ZX81/TS1000 confirmada desse título nas buscas.
+Pela regra de troca da frente, ele foi substituído
+por um clássico/seção ZX81 confirmado ainda não
+convertido:
+
+- **Opcode 70: LD (HL),B**, secao do opcode 70
+  (LD (HL),B) do capitulo 8, A Dictionary of
+  Machine Code (p. 63 do sumario), de Mastering
+  Machine Code on Your ZX81, de Toni Baker
+  (Interface, 1981). O corpo do capitulo 8 cobre
+  todas as instrucoes de maquina do ZX81, sem
+  ser secao Spectrum/ZX80.
+- Anti-duplicado: slug `opcode-70-ld-hl-b`, título e variantes
+  com e sem hífen (`opcode70ldhlb`, `LD (HL),B`)
+  e fonte+edição+seção foram conferidos nos 3
+  catálogos (CATALOGO-ZX81.md, catalogo-faixa-b.md,
+  catalogo-faixa-c.md), em `repo/` e em todas as
+  pastas `sequencia-*/` antes da reserva — livres.
+  A pasta reservada
+  `cogitado-starmen-apprentice-rat/` foi renomeada
+  imediatamente ao decidir; a primeira escolha,
+  `opcode-6e-ld-l-hl`, colidiu com a reserva da
+  sequência 595, foi abandonada e trocada por
+  `opcode-70-ld-hl-b/`, reconferida sem colisão
+  nas sequências 595/596.
+
+Nenhuma ROM, código, arte ou listagem foi copiada:
+a mecânica foi recriada a partir do título e da
+descrição pública da seção, com as adaptações
+declaradas abaixo.
+
+## Como jogar
+
+- No título: **A** alterna o nível (fácil/normal/
+  difícil, que muda o tempo por rodada), **B**
+  alterna a cota (6 ou 10 acertos), **H** abre a
+  ajuda com a regra, e **ENTER** começa no
+  teclado. Começar pelo joystick 1 também é
+  possível — quem começa escolhe o controle, sem
+  misturar.
+- Cada rodada mostra uma pergunta e **4 cartões**;
+  um só é o certo. São 7 perguntas sobre
+  o opcode 70 (LD (HL),B) (destino? (HL);
+  capitulo livro? 8; ano publicacao? 1981;
+  codigo hex? 70; codigo dec? 112; hex mais 1?
+  71; fonte? B).
+  Mova o cursor com **O/P/A/Z** (ou as direções do
+  joystick 1) e confirme com **M** (ou fogo).
+  Acerto vale 100 pontos mais bônus de tempo e de
+  sequência; erro ou tempo esgotado custa uma vida.
+- São **3 vidas**; na metade da cota ganha-se uma
+  vida extra. Cumprir a cota dá bônus de 300 mais
+  100 por vida restante.
+- **ESPAÇO** pausa: **ENTER** volta, **R** recomeça,
+  **T** volta ao título. **Q** é inerte no teclado,
+  pois é o “baixo” do joystick 1.
+- O placar mostra pontos, acertos/cota e vidas; a
+  linha de informação mostra rodada, tempo e
+  sequência.
+
+## Adaptações declaradas
+
+- A seção virou quiz de 4 cartões sobre 7
+  perguntas, com níveis, cota 6/10, vidas, pontos
+  e bônus — acréscimos do padrão da frente para
+  partida solo curta. Do original vêm o título e
+  o tema; perguntas e cartões são novos, com
+  valores conferidos na fonte citada.
+- Textos em português e sem acentos, como no
+  padrão da frente.
+- Controles do MC-1000 (O/P/A/Z, M ou joystick 1).
+
+## Versões e fitas
+
+O mesmo fonte C (`src/opcode-70-ld-hl-b.c`) gera três
+versões, cada uma com fita gaming/TLOAD e reserva
+BASIC (LOAD+RUN): 6 builds, 12 fitas WAV/CAS, com
+`.bin`/`.map` de cada build.
+
+| Versão | Gaming/TLOAD | Reserva BASIC |
+|---|---|---|
+| CG6 colorida | `opcode-70-ld-hl-b.wav` / `opcode-70-ld-hl-b.cas` | `opcode-70-ld-hl-b-basic.wav` / `opcode-70-ld-hl-b-basic.cas` |
+| RG6 fiel monocromática (preto sobre branco) | `opcode-70-ld-hl-b-mono.wav` / `opcode-70-ld-hl-b-mono.cas` | `opcode-70-ld-hl-b-mono-basic.wav` / `opcode-70-ld-hl-b-mono-basic.cas` |
+| SG6 em blocos | `opcode-70-ld-hl-b-sg6.wav` / `opcode-70-ld-hl-b-sg6.cas` | `opcode-70-ld-hl-b-sg6-basic.wav` / `opcode-70-ld-hl-b-sg6-basic.cas` |
+
+Na CG6, fundo verde, textos amarelos e destaque
+vermelho. Na RG6, desenhos pretos sobre fundo
+branco. Na SG6, os mesmos elementos em blocos sobre
+fundo preto, com o placar também em blocos.
+
+## Técnica
+
+- z88dk `+mc1000` local do projeto Freeway,
+  `-Cz--audio -Cz--fast`; modo de jogo (gaming
+  mode) e IRQ própria.
+- Matriz de teclado direta via AY-3-8910, com o
+  registrador 7 reescrito a cada varredura.
+- Desenho incremental: só as linhas alteradas são
+  redesenhadas.
+- `BSS_END < $4000` (16 KB) conferido no `build.sh`:
+
+| Build | BSS_END |
+|---|---|
+| `opcode-70-ld-hl-b` | `$3011` |
+| `opcode-70-ld-hl-b-basic` | `$31EF` |
+| `opcode-70-ld-hl-b-mono` | `$3034` |
+| `opcode-70-ld-hl-b-mono-basic` | `$3212` |
+| `opcode-70-ld-hl-b-sg6` | `$31B5` |
+| `opcode-70-ld-hl-b-sg6-basic` | `$3393` |
+
+## Previews e testes
+
+- 6 previews conferidos visualmente: `preview.png`,
+  `preview-mono.png`, `preview-sg6.png`,
+  `preview-title.png`, `preview-title-mono.png` e
+  `preview-title-sg6.png`.
+- Smoke `tests/smoke_z80.py`, sem pokes, que confere
+  as 7 perguntas, os 4 cartões e a resposta certa
+  de cada uma, joga pelo teclado até cumprir a cota
+  de 6 (com vida extra na metade), testa pausa/R/T,
+  cota 10, Q inerte, e pelo joystick 1 acerta e
+  depois erra até perder as vidas:
+  - CG6: **93/93**;
+  - RG6: **94/94** (checagem extra preto
+    sobre branco);
+  - SG6: **93/93**.
+
+## Ressalvas
+
+- O smoke prova comportamento e desenho em
+  simulação Z80; não prova carga de fita, som,
+  teclado/joystick físicos nem temporização em
+  hardware real.
+- A SG6 é tela cheia em blocos: não mistura texto e
+  blocos célula a célula, e o placar vai em blocos.
+  O EMU1000 não renderiza SG6; para essa versão,
+  use o MAME/MAME4droid ou hardware compatível.
+- As fitas usam `-Cz--fast`; em hardware real pode
+  ser necessário recompilar sem essa opção.
+- Pasta completa com 40 itens.
